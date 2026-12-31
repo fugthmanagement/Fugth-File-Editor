@@ -151,7 +151,7 @@ public class MainActivity extends Activity {
    web.evaluateJavascript("(()=>{const x=globalThis["+JSONObject.quote(token)+"];return x&&x.drain?x.drain():{ok:false,entries:[]}})()",raw->{
     if(!autoLive(url,page,epoch)||!token.equals(watcherToken))return;JSONObject r=parseResult(raw);
     if(r==null||!r.optBoolean("ok")){stopAutoDocument();notice("Auto stopped: document changed.");return;}
-    JSONArray entries=r.optJSONArray("entries");int count=rememberEntries(url,entries);if(count>0&&!autoBusy)notice(count==1?"Question & answer saved.":count+" questions & answers saved.");
+    JSONArray entries=r.optJSONArray("entries");int count=rememberEntries(url,entries);if(count>0)notice(count==1?"Question & answer saved.":count+" questions & answers saved.");
     if(++pollCount%4==0&&!autoBusy&&!filling)autoScan(url,page,epoch);
     pollMemory(url,page,epoch,token);
    });
@@ -285,7 +285,7 @@ public class MainActivity extends Activity {
    if(i<sections.size()){String section=menu.get(i);if("Sensitive".equals(section))authenticateDevice(()->editSection(section));else editSection(section);}else if(i==sections.size())pickResume();else if(i==sections.size()+1)pickProfilePack();else if(i==sections.size()+2)answerCardsMenu("");else if(i==sections.size()+3)new AlertDialog.Builder(this).setTitle("Forget all site mappings?").setNegativeButton("Cancel",null).setPositiveButton("Forget",(a,b)->{data.remove("mappings");persist();notice("Mappings cleared.");}).show();
    else new AlertDialog.Builder(this).setTitle("Clear all local data?").setMessage("This removes saved profile, learned mappings, browser cookies and site storage.").setNegativeButton("Cancel",null).setPositiveButton("Clear",(a,b)->resetVault()).show();}).show();
  }
- private void resetVault(){secureNow();pauseAuto();try{vault.clear();data=new JSONObject();vaultOK=true;CookieManager.getInstance().removeAllCookies(null);CookieManager.getInstance().flush();WebStorage.getInstance().deleteAllData();web.clearCache(true);web.clearHistory();scanButton.setEnabled(!loading);notice("Local data cleared.");}catch(Exception e){notice("Could not clear vault.");}}
+ private void resetVault(){secureNow();pauseAuto();try{vault.clear();data=new JSONObject();vaultOK=true;generation++;if(uploadCallback!=null){uploadCallback.onReceiveValue(null);uploadCallback=null;}for(BrowserTab t:new ArrayList<>(tabs)){t.view.stopLoading();t.view.clearCache(true);t.view.clearHistory();webHost.removeView(t.view);t.view.destroy();}tabs.clear();web=null;activeTab=-1;WebStorage.getInstance().deleteAllData();CookieManager.getInstance().removeAllCookies(done->{CookieManager.getInstance().flush();if(web==null)createTab(PRACTICE);notice("Local profile, memory, tabs and browsing data cleared.");});}catch(Exception e){notice("Could not clear vault.");}}
  private void authenticateDevice(Runnable action){secureNow();
   KeyguardManager km=(KeyguardManager)getSystemService(KEYGUARD_SERVICE);
   if(km==null||!km.isDeviceSecure()){notice("Set an Android screen lock before using sensitive information.");return;}
@@ -349,7 +349,7 @@ public class MainActivity extends Activity {
  }
  private JSONArray bookmarks(){JSONArray a=data.optJSONArray("bookmarks");if(a==null){a=new JSONArray();try{data.put("bookmarks",a);}catch(Exception ignored){}}return a;}
  private boolean safeBookmark(String u){
-  if(!valid(u)||u.length()>2000)return false;try{Uri uri=Uri.parse(u);for(String key:uri.getQueryParameterNames())if(key.matches("(?i).*(token|session|password|auth|secret|credential|otp|assertion|ticket).*")||key.equalsIgnoreCase("code")||key.equalsIgnoreCase("state"))return false;return true;}catch(Exception e){return false;}
+  if(!valid(u)||u.length()>2000)return false;try{Uri uri=Uri.parse(u);String fragment=uri.getFragment();if(fragment!=null&&fragment.matches("(?is).*(token|session|auth|secret|credential|password|otp|ticket)[:=].*"))return false;for(String key:uri.getQueryParameterNames())if(key.matches("(?i).*(token|session|password|auth|secret|credential|otp|assertion|ticket).*")||key.equalsIgnoreCase("code")||key.equalsIgnoreCase("state"))return false;return true;}catch(Exception e){return false;}
  }
  private void openChoice(String u){new AlertDialog.Builder(this).setTitle("Open job link").setMessage(site(u)).setNegativeButton("Cancel",null).setNeutralButton("Current tab",(d,w)->navigate(u)).setPositiveButton("New tab",(d,w)->createTab(u)).show();}
  private void bookmarksMenu(){
