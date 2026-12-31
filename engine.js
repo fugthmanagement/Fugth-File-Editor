@@ -5,7 +5,7 @@ const normalize=s=>String(s??'').replace(/([a-z])([A-Z])/g,'$1 $2').normalize('N
 const autocomplete={'given-name':'firstName','additional-name':'middleName','family-name':'lastName','name':'fullName','honorific-suffix':'suffix','email':'email','tel':'phone','tel-national':'phone','street-address':'street','address-line1':'street','address-line2':'street2','address-level2':'city','address-level1':'state','postal-code':'zip','country-name':'country','bday':'dob'};
 const reject=/\b(password|passcode|captcha|recaptcha|hcaptcha|credit card|debit card|bank account|routing number|payment|pin|security question|signature|sign electronically|certify|certification statement|agree|consent|acknowledge|attest|criminal|conviction|arrest|felony|misdemeanor|race|ethnicity|gender|sex|veteran|disability|selective service|public records exemption|relatives|fired|terminated|citizenship|national origin|marital status|citizen|medical|health|religion|drug test|background check|sponsorship|authorized to work|tax id|taxpayer|identification number|identity number|social security last|last four|last 4|public records|exempt from public records|plaintiff|defendant|witness|pending case|case information|charges|pled guilty|guilt withheld|related to|discharged|discharge|confirm understanding|certification of truth|type your name below)\b/;
 // Only stable identity/contact or explicitly recognized benign work answers are automatic.
-const autoKeys=new Set(['firstName','middleName','lastName','preferredName','fullName','suffix','email','phone','street','street2','city','state','zip','country','county','linkedin','website','education','school','degree','major','skills','languages','certifications','weekends','overtime','evenings','nights','workType','hours','typingSpeed','adminYears','officeLevel','zoomLevel']);
+const autoKeys=new Set(['firstName','middleName','lastName','preferredName','fullName','suffix','email','phone','street','street2','city','state','zip','country','county','linkedin','website','education','school','degree','major','skills','languages','certifications','weekends','overtime','evenings','nights','workType','hours','typingSpeed','adminYears','officeLevel','zoomLevel','clericalYears','customerServiceYears','wordLevel','excelLevel','outlookLevel','supervisoryYears','collegeCredits','degreeStatus','bilingual']);
 const forbiddenAuto=/\b(login|log in|signin|sign in|signup|sign up|register|authentication|credential|username|user name|user id|account|reset|verification|verify|otp|one time|secret|token|security|reference|emergency|dependent|spouse|guardian|birth|dob|ssn|social security|consent|authorize|permission|signature|attest|certify|applicant statement|eeo|equal employment|self identification|affirmative action|voluntary disclosure|background check|employment eligibility|criminal history)\b/;
 const allowedType=new Set(['text','email','tel','url','number','date','textarea','select-one','radio']);
 function visible(el){
@@ -42,7 +42,7 @@ function classify(meta,schema,learn={}){
  if(f.mode==='sensitive'&&!['text','tel','date','number'].includes(meta.type))return {key:null,reason:'unexpected sensitive field type'};
  if(meta.type==='email'&&key!=='email')return {key:null,reason:'type mismatch'};
  if(meta.type==='url'&&!['website','linkedin'].includes(key))return {key:null,reason:'type mismatch'};
- return {key,mode:f.mode,reason:match};
+ return {key,mode:f.mode,reason:match,canonical:key,tags:Array.isArray(f.tags)?f.tags.slice(0,8):[f.section]};
 }
 function placeholderOption(o){return !o||!o.value||/^(?:no answer|select|select one|select an option|please select|please choose|choose|choose one|choose an option)$/.test(normalize(o.textContent));}
 function meta(el,index){
@@ -88,7 +88,7 @@ function memoryEntry(el,schema,learn){
  let value=el.type==='radio'?(el.checked?m.option:''):el.tagName==='SELECT'?(placeholderOption(el.options[el.selectedIndex])?'':el.options[el.selectedIndex].textContent.trim()):el.value;
  value=String(value??'').trim();
  const label=normalize(m.explicit);if(!safeMemoryValue(value,c.key))return null;
- return {label,key:c.key,value,mode:c.mode,type:m.type,origin:m.origin};
+ return {label,key:c.key,value,mode:c.mode,type:m.type,origin:m.origin,index,question:m.explicit,fieldFingerprint:fingerprint(m),tags:c.tags||[]};
 }
 function installWatcher(schema,learn,expectedUrl,token,practice=false){
  if(!applicationPage(expectedUrl,practice)||!/^[a-zA-Z0-9_]{12,100}$/.test(token))return {ok:false};
@@ -122,6 +122,25 @@ function autoApply(schema,learn,expectedUrl,field,value,practice=false){
  const el=nodes()[field.index];if(!el||document.activeElement===el||!autoEligible(meta(el,field.index),schema,learn))return {ok:false,reason:'automatic field changed or active'};
  return applyOne(schema,learn,expectedUrl,field,value,field.mode);
 }
+function greenOutline(el){
+ if(!el?.isConnected||!visible(el))return false;
+ const old=el.style.getPropertyValue('outline'),priority=el.style.getPropertyPriority('outline'),offset=el.style.getPropertyValue('outline-offset'),offPriority=el.style.getPropertyPriority('outline-offset');
+ el.style.setProperty('outline','2px solid #22c55e','important');el.style.setProperty('outline-offset','2px','important');
+ setTimeout(()=>{if(el.style.getPropertyValue('outline').includes('34, 197, 94')||el.style.getPropertyValue('outline').includes('#22c55e')){if(old)el.style.setProperty('outline',old,priority);else el.style.removeProperty('outline');if(offset)el.style.setProperty('outline-offset',offset,offPriority);else el.style.removeProperty('outline-offset');}},2500);
+ return true;
+}
+function markSaved(schema,learn,expectedUrl,entry,practice=false){
+ if(!applicationPage(expectedUrl,practice))return {ok:false};
+ const el=nodes()[entry.index];if(!el)return {ok:false};
+ const now=memoryEntry(el,schema,learn);
+ if(!now||now.label!==entry.label||now.key!==entry.key||now.value!==entry.value||now.fieldFingerprint!==entry.fieldFingerprint)return {ok:false};
+ return {ok:greenOutline(el)};
+}
+function captureSafe(expectedUrl,practice=false){
+ if(!applicationPage(expectedUrl,practice)||practice)return false;
+ const sensitive=/\b(password|passcode|captcha|ssn|social security|date of birth|birth date|birthdate|dob|account number|routing number|credit card|debit card|one time code|otp|security question|taxpayer|passport|driver license number|identification number|signature|medical|disability|criminal history)\b/;
+ return !nodes().map(meta).some(m=>m.visible&&(m.type==='password'||sensitive.test([m.label,m.name,m.id,m.autocomplete,m.context].map(normalize).join(' '))));
+}
 function fingerprint(f){return JSON.stringify([f.index,f.type,f.label,f.explicit,f.option,f.name,f.id,f.autocomplete,f.context,f.formOrigin,f.origin])}
 function applyOne(schema,learn,expectedUrl,field,value,approvedMode='safe'){
  if(top!==window||location.href!==expectedUrl||location.origin!==field.origin)return {ok:false,reason:'navigation changed'};
@@ -149,8 +168,9 @@ function applyOne(schema,learn,expectedUrl,field,value,approvedMode='safe'){
    else Object.getOwnPropertyDescriptor(proto,'value').set.call(el,actual);
    el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));
    const set=el.type==='radio'?el.checked:el.value===actual;
+   if(set&&c.mode!=='sensitive')greenOutline(el);
    return {ok:!!set,reason:set?'filled':'site rejected value'};
  }catch{return {ok:false,reason:'site control unsupported'}}
 }
-return {normalize,classify,scan,applyOne,applicationPage,autoEligible,safeMemoryValue,installWatcher,autoScan,autoApply};
+return {normalize,classify,scan,applyOne,applicationPage,autoEligible,safeMemoryValue,installWatcher,autoScan,autoApply,markSaved,captureSafe};
 })()

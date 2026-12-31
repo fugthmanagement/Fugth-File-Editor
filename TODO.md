@@ -5,3 +5,5 @@
 - Add richer structured resume review (multiple job entries and education history) and optional user-selected attachments.
 - Add tested ATS-specific custom widgets, and a private user-controlled metadata-only correction export, without storing raw application answers, credentials, PII or third-party page contents.
 - Keep protected/unknown question review and manual submit/CAPTCHA policy. Never automate legal attestations or add anti-bot bypass.
+
+- Verify Android tab switching, user-gesture popups, import/restore dialogs, screenshot/Gemini overlay, and actual data updater on a physical handset. Current unit tests cover generation guard, data permissions/hash, portable backup and private-pack safety; browser tests cover real field events and outline.

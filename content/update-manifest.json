@@ -1,0 +1,18 @@
+{
+  "format": "fugth-apply-data-v1",
+  "version": 1,
+  "minBuild": 130,
+  "engineMajor": 1,
+  "files": {
+    "schema.json": {
+      "path": "schema.json",
+      "bytes": 217271,
+      "sha256": "2e75a80d40b0ec7fe29c17e30b98d5e406ae05dad1f4013fe7556e732f4d420c"
+    },
+    "jobs.json": {
+      "path": "jobs.json",
+      "bytes": 3679,
+      "sha256": "88c6b6d43a53a26cdcf098f559e890cf5f970011e1ede4bbabadaf4dba7f28e1"
+    }
+  }
+}

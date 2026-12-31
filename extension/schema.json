@@ -3,6 +3,9 @@
     "key": "firstName",
     "section": "Identity",
     "title": "First name",
+    "tags": [
+      "identity"
+    ],
     "aliases": [
       "first name",
       "given name",
@@ -93,6 +96,9 @@
     "key": "middleName",
     "section": "Identity",
     "title": "Middle name",
+    "tags": [
+      "identity"
+    ],
     "aliases": [
       "middle name",
       "middle initial",
@@ -149,6 +155,9 @@
     "key": "lastName",
     "section": "Identity",
     "title": "Last name",
+    "tags": [
+      "identity"
+    ],
     "aliases": [
       "last name",
       "surname",
@@ -239,6 +248,9 @@
     "key": "preferredName",
     "section": "Identity",
     "title": "Preferred name",
+    "tags": [
+      "identity"
+    ],
     "aliases": [
       "preferred name",
       "nickname",
@@ -295,6 +307,9 @@
     "key": "fullName",
     "section": "Identity",
     "title": "Full legal name",
+    "tags": [
+      "identity"
+    ],
     "aliases": [
       "full name",
       "legal name",
@@ -387,6 +402,9 @@
     "key": "suffix",
     "section": "Identity",
     "title": "Name suffix",
+    "tags": [
+      "identity"
+    ],
     "aliases": [
       "suffix",
       "name suffix",
@@ -431,6 +449,9 @@
     "key": "email",
     "section": "Contact",
     "title": "Email address",
+    "tags": [
+      "contact"
+    ],
     "aliases": [
       "email",
       "email address",
@@ -535,6 +556,9 @@
     "key": "phone",
     "section": "Contact",
     "title": "Phone number",
+    "tags": [
+      "contact"
+    ],
     "aliases": [
       "phone",
       "phone number",
@@ -723,6 +747,9 @@
     "key": "street",
     "section": "Contact",
     "title": "Street address",
+    "tags": [
+      "contact"
+    ],
     "aliases": [
       "street address",
       "address",
@@ -839,6 +866,9 @@
     "key": "street2",
     "section": "Contact",
     "title": "Address line 2",
+    "tags": [
+      "contact"
+    ],
     "aliases": [
       "address line 2",
       "address2",
@@ -943,6 +973,9 @@
     "key": "city",
     "section": "Contact",
     "title": "City",
+    "tags": [
+      "contact"
+    ],
     "aliases": [
       "city",
       "town",
@@ -1023,6 +1056,9 @@
     "key": "state",
     "section": "Contact",
     "title": "State",
+    "tags": [
+      "contact"
+    ],
     "aliases": [
       "state",
       "state province",
@@ -1103,6 +1139,9 @@
     "key": "zip",
     "section": "Contact",
     "title": "ZIP / postal code",
+    "tags": [
+      "contact"
+    ],
     "aliases": [
       "zip",
       "zip code",
@@ -1207,6 +1246,9 @@
     "key": "country",
     "section": "Contact",
     "title": "Country",
+    "tags": [
+      "contact"
+    ],
     "aliases": [
       "country",
       "country of residence",
@@ -1263,6 +1305,9 @@
     "key": "county",
     "section": "Contact",
     "title": "County",
+    "tags": [
+      "contact"
+    ],
     "aliases": [
       "county",
       "county of residence",
@@ -1307,6 +1352,9 @@
     "key": "linkedin",
     "section": "Contact",
     "title": "LinkedIn URL",
+    "tags": [
+      "contact"
+    ],
     "aliases": [
       "linkedin",
       "linkedin url",
@@ -1375,6 +1423,9 @@
     "key": "website",
     "section": "Contact",
     "title": "Portfolio URL",
+    "tags": [
+      "contact"
+    ],
     "aliases": [
       "website",
       "portfolio",
@@ -1467,6 +1518,9 @@
     "key": "position",
     "section": "Work",
     "title": "Desired job title",
+    "tags": [
+      "work"
+    ],
     "aliases": [
       "position applied for",
       "job title applied for",
@@ -1535,6 +1589,9 @@
     "key": "employmentStatus",
     "section": "Work",
     "title": "Current employment status",
+    "tags": [
+      "work"
+    ],
     "aliases": [
       "employment status",
       "current employment status",
@@ -1568,6 +1625,9 @@
     "key": "employer",
     "section": "Work",
     "title": "Current / last employer",
+    "tags": [
+      "work"
+    ],
     "aliases": [
       "current employer",
       "most recent employer",
@@ -1672,6 +1732,9 @@
     "key": "jobTitle",
     "section": "Work",
     "title": "Current / last job title",
+    "tags": [
+      "work"
+    ],
     "aliases": [
       "current job title",
       "most recent job title",
@@ -1752,6 +1815,9 @@
     "key": "employmentStart",
     "section": "Work",
     "title": "Most recent role start date",
+    "tags": [
+      "work"
+    ],
     "aliases": [
       "employment start date",
       "job start date",
@@ -1820,6 +1886,9 @@
     "key": "employmentEnd",
     "section": "Work",
     "title": "Most recent role end date",
+    "tags": [
+      "work"
+    ],
     "aliases": [
       "employment end date",
       "job end date",
@@ -1888,6 +1957,9 @@
     "key": "duties",
     "section": "Work",
     "title": "Most recent role duties",
+    "tags": [
+      "work"
+    ],
     "aliases": [
       "job duties",
       "responsibilities",
@@ -1980,6 +2052,9 @@
     "key": "reasonLeaving",
     "section": "Work",
     "title": "Reason for leaving last role",
+    "tags": [
+      "work"
+    ],
     "aliases": [
       "reason for leaving",
       "reason for separation",
@@ -2036,6 +2111,9 @@
     "key": "yearsExperience",
     "section": "Work",
     "title": "Years of relevant experience",
+    "tags": [
+      "work"
+    ],
     "aliases": [
       "years of experience",
       "relevant experience years",
@@ -2104,6 +2182,9 @@
     "key": "adminExperience",
     "section": "Skills",
     "title": "Administrative experience (yes/no)",
+    "tags": [
+      "skills"
+    ],
     "aliases": [
       "do you have administrative experience",
       "do you have experience performing administrative functions",
@@ -2138,6 +2219,9 @@
     "key": "adminYears",
     "section": "Skills",
     "title": "Years of administrative experience",
+    "tags": [
+      "skills"
+    ],
     "aliases": [
       "years of administrative experience",
       "years of administrative functions experience",
@@ -2173,6 +2257,9 @@
     "key": "bailiffExperience",
     "section": "Skills",
     "title": "Prior bailiff experience (yes/no)",
+    "tags": [
+      "skills"
+    ],
     "aliases": [
       "bailiff experience",
       "do you have bailiff experience",
@@ -2207,6 +2294,9 @@
     "key": "officeLevel",
     "section": "Skills",
     "title": "Microsoft Office proficiency",
+    "tags": [
+      "skills"
+    ],
     "aliases": [
       "microsoft office proficiency",
       "ms office proficiency",
@@ -2275,6 +2365,9 @@
     "key": "zoomLevel",
     "section": "Skills",
     "title": "Zoom proficiency",
+    "tags": [
+      "skills"
+    ],
     "aliases": [
       "zoom proficiency",
       "zoom skill level",
@@ -2331,6 +2424,9 @@
     "key": "typingSpeed",
     "section": "Skills",
     "title": "Typing speed (WPM)",
+    "tags": [
+      "skills"
+    ],
     "aliases": [
       "typing speed",
       "words per minute",
@@ -2399,6 +2495,9 @@
     "key": "skills",
     "section": "Skills",
     "title": "Skills / qualifications",
+    "tags": [
+      "skills"
+    ],
     "aliases": [
       "skills",
       "professional skills",
@@ -2503,6 +2602,9 @@
     "key": "languages",
     "section": "Skills",
     "title": "Languages spoken",
+    "tags": [
+      "skills"
+    ],
     "aliases": [
       "languages",
       "languages spoken",
@@ -2571,6 +2673,9 @@
     "key": "certifications",
     "section": "Skills",
     "title": "Certifications",
+    "tags": [
+      "skills"
+    ],
     "aliases": [
       "certifications",
       "licenses and certifications",
@@ -2651,6 +2756,9 @@
     "key": "education",
     "section": "Education",
     "title": "Highest education completed",
+    "tags": [
+      "education"
+    ],
     "aliases": [
       "highest education",
       "highest level of education",
@@ -2755,6 +2863,9 @@
     "key": "highSchool",
     "section": "Education",
     "title": "High school diploma / GED (yes/no)",
+    "tags": [
+      "education"
+    ],
     "aliases": [
       "high school diploma",
       "high school diploma or ged",
@@ -2813,6 +2924,9 @@
     "key": "school",
     "section": "Education",
     "title": "College / school name",
+    "tags": [
+      "education"
+    ],
     "aliases": [
       "college",
       "college name",
@@ -2929,6 +3043,9 @@
     "key": "degree",
     "section": "Education",
     "title": "Degree type",
+    "tags": [
+      "education"
+    ],
     "aliases": [
       "degree",
       "degree type",
@@ -2997,6 +3114,9 @@
     "key": "major",
     "section": "Education",
     "title": "Major / field of study",
+    "tags": [
+      "education"
+    ],
     "aliases": [
       "major",
       "field of study",
@@ -3077,6 +3197,9 @@
     "key": "graduation",
     "section": "Education",
     "title": "Graduation date",
+    "tags": [
+      "education"
+    ],
     "aliases": [
       "graduation date",
       "graduation year",
@@ -3145,6 +3268,9 @@
     "key": "gpa",
     "section": "Education",
     "title": "GPA (optional)",
+    "tags": [
+      "education"
+    ],
     "aliases": [
       "gpa",
       "grade point average",
@@ -3189,6 +3315,9 @@
     "key": "startDate",
     "section": "Availability",
     "title": "Earliest available start date",
+    "tags": [
+      "availability"
+    ],
     "aliases": [
       "available start date",
       "earliest start date",
@@ -3281,6 +3410,9 @@
     "key": "workType",
     "section": "Availability",
     "title": "Preferred employment type",
+    "tags": [
+      "availability"
+    ],
     "aliases": [
       "employment type",
       "work type",
@@ -3349,6 +3481,9 @@
     "key": "weekends",
     "section": "Availability",
     "title": "Available weekends? (yes/no)",
+    "tags": [
+      "availability"
+    ],
     "aliases": [
       "available weekends",
       "can you work weekends",
@@ -3406,6 +3541,9 @@
     "key": "overtime",
     "section": "Availability",
     "title": "Available overtime? (yes/no)",
+    "tags": [
+      "availability"
+    ],
     "aliases": [
       "available overtime",
       "can you work overtime",
@@ -3463,6 +3601,9 @@
     "key": "evenings",
     "section": "Availability",
     "title": "Available evenings? (yes/no)",
+    "tags": [
+      "availability"
+    ],
     "aliases": [
       "available evenings",
       "can you work evenings",
@@ -3519,6 +3660,9 @@
     "key": "nights",
     "section": "Availability",
     "title": "Available nights? (yes/no)",
+    "tags": [
+      "availability"
+    ],
     "aliases": [
       "available nights",
       "can you work nights",
@@ -3575,6 +3719,9 @@
     "key": "relocate",
     "section": "Availability",
     "title": "Willing to relocate? (yes/no)",
+    "tags": [
+      "availability"
+    ],
     "aliases": [
       "willing to relocate",
       "are you willing to relocate",
@@ -3608,6 +3755,9 @@
     "key": "travel",
     "section": "Availability",
     "title": "Available for travel? (yes/no)",
+    "tags": [
+      "availability"
+    ],
     "aliases": [
       "willing to travel",
       "are you willing to travel",
@@ -3641,6 +3791,9 @@
     "key": "hours",
     "section": "Availability",
     "title": "Hours per week desired",
+    "tags": [
+      "availability"
+    ],
     "aliases": [
       "hours per week",
       "desired hours per week",
@@ -3697,6 +3850,9 @@
     "key": "salary",
     "section": "Availability",
     "title": "Desired salary",
+    "tags": [
+      "availability"
+    ],
     "aliases": [
       "desired salary",
       "salary expectation",
@@ -3777,6 +3933,9 @@
     "key": "salaryAccept",
     "section": "Availability",
     "title": "Accept stated salary? (review each specific job)",
+    "tags": [
+      "availability"
+    ],
     "aliases": [
       "salary acceptance",
       "do you accept this salary",
@@ -3799,6 +3958,9 @@
     "key": "referral",
     "section": "Application",
     "title": "How did you hear about us?",
+    "tags": [
+      "application"
+    ],
     "aliases": [
       "referral source",
       "how did you hear about us",
@@ -3864,6 +4026,9 @@
     "key": "coverLetter",
     "section": "Application",
     "title": "Cover letter (review each job)",
+    "tags": [
+      "application"
+    ],
     "aliases": [
       "cover letter",
       "letter of interest",
@@ -3908,6 +4073,9 @@
     "key": "summary",
     "section": "Application",
     "title": "Professional summary",
+    "tags": [
+      "application"
+    ],
     "aliases": [
       "professional summary",
       "career summary",
@@ -3976,6 +4144,9 @@
     "key": "resumeText",
     "section": "Application",
     "title": "Resume text",
+    "tags": [
+      "application"
+    ],
     "aliases": [
       "resume text",
       "paste resume",
@@ -4056,6 +4227,9 @@
     "key": "referenceName",
     "section": "References",
     "title": "Reference name (first reference)",
+    "tags": [
+      "references"
+    ],
     "aliases": [
       "reference name",
       "professional reference name",
@@ -4112,6 +4286,9 @@
     "key": "referenceEmail",
     "section": "References",
     "title": "Reference email",
+    "tags": [
+      "references"
+    ],
     "aliases": [
       "reference email",
       "professional reference email",
@@ -4168,6 +4345,9 @@
     "key": "referencePhone",
     "section": "References",
     "title": "Reference phone",
+    "tags": [
+      "references"
+    ],
     "aliases": [
       "reference phone",
       "professional reference phone",
@@ -4224,6 +4404,9 @@
     "key": "referenceRelationship",
     "section": "References",
     "title": "Reference relationship",
+    "tags": [
+      "references"
+    ],
     "aliases": [
       "reference relationship",
       "relationship to reference",
@@ -4277,9 +4460,1476 @@
     "mode": "review"
   },
   {
+    "key": "clericalYears",
+    "section": "Court & Legal",
+    "title": "Years of clerical experience",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "years of clerical experience",
+      "years of clerical work",
+      "how many years of clerical experience do you have",
+      "clerical experience years",
+      "your years of clerical experience",
+      "applicant years of clerical experience",
+      "candidate years of clerical experience",
+      "please enter years of clerical experience",
+      "please provide years of clerical experience",
+      "enter years of clerical experience",
+      "provide years of clerical experience",
+      "required years of clerical experience",
+      "what is your years of clerical experience",
+      "years of clerical experience required",
+      "years of clerical experience optional",
+      "your years of clerical work",
+      "applicant years of clerical work",
+      "candidate years of clerical work",
+      "please enter years of clerical work",
+      "please provide years of clerical work",
+      "enter years of clerical work",
+      "provide years of clerical work",
+      "required years of clerical work",
+      "what is your years of clerical work",
+      "years of clerical work required",
+      "years of clerical work optional",
+      "how many years of clerical experience do you have required",
+      "how many years of clerical experience do you have optional",
+      "your clerical experience years",
+      "applicant clerical experience years",
+      "candidate clerical experience years",
+      "please enter clerical experience years",
+      "please provide clerical experience years",
+      "enter clerical experience years",
+      "provide clerical experience years",
+      "required clerical experience years",
+      "what is your clerical experience years",
+      "clerical experience years required",
+      "clerical experience years optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "courtExperience",
+    "section": "Court & Legal",
+    "title": "Court or legal office experience",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "court experience",
+      "courtroom experience",
+      "legal office experience",
+      "do you have court experience",
+      "experience working in a court",
+      "experience working in a legal office",
+      "your court experience",
+      "applicant court experience",
+      "candidate court experience",
+      "please enter court experience",
+      "please provide court experience",
+      "enter court experience",
+      "provide court experience",
+      "required court experience",
+      "what is your court experience",
+      "court experience required",
+      "court experience optional",
+      "your courtroom experience",
+      "applicant courtroom experience",
+      "candidate courtroom experience",
+      "please enter courtroom experience",
+      "please provide courtroom experience",
+      "enter courtroom experience",
+      "provide courtroom experience",
+      "required courtroom experience",
+      "what is your courtroom experience",
+      "courtroom experience required",
+      "courtroom experience optional",
+      "your legal office experience",
+      "applicant legal office experience",
+      "candidate legal office experience",
+      "please enter legal office experience",
+      "please provide legal office experience",
+      "enter legal office experience",
+      "provide legal office experience",
+      "required legal office experience",
+      "what is your legal office experience",
+      "legal office experience required",
+      "legal office experience optional",
+      "your experience working in a court",
+      "applicant experience working in a court",
+      "candidate experience working in a court",
+      "please enter experience working in a court",
+      "please provide experience working in a court",
+      "enter experience working in a court",
+      "provide experience working in a court",
+      "required experience working in a court",
+      "what is your experience working in a court",
+      "experience working in a court required",
+      "experience working in a court optional",
+      "your experience working in a legal office",
+      "applicant experience working in a legal office",
+      "candidate experience working in a legal office",
+      "please enter experience working in a legal office",
+      "please provide experience working in a legal office",
+      "enter experience working in a legal office",
+      "provide experience working in a legal office",
+      "required experience working in a legal office",
+      "what is your experience working in a legal office",
+      "experience working in a legal office required",
+      "experience working in a legal office optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "caseManagementExperience",
+    "section": "Court & Legal",
+    "title": "Case management experience",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "case management experience",
+      "experience with case management systems",
+      "experience with case management software",
+      "do you have experience with case management",
+      "your case management experience",
+      "applicant case management experience",
+      "candidate case management experience",
+      "please enter case management experience",
+      "please provide case management experience",
+      "enter case management experience",
+      "provide case management experience",
+      "required case management experience",
+      "what is your case management experience",
+      "case management experience required",
+      "case management experience optional",
+      "your experience with case management systems",
+      "applicant experience with case management systems",
+      "candidate experience with case management systems",
+      "please enter experience with case management systems",
+      "please provide experience with case management systems",
+      "enter experience with case management systems",
+      "provide experience with case management systems",
+      "required experience with case management systems",
+      "what is your experience with case management systems",
+      "experience with case management systems required",
+      "experience with case management systems optional",
+      "your experience with case management software",
+      "applicant experience with case management software",
+      "candidate experience with case management software",
+      "please enter experience with case management software",
+      "please provide experience with case management software",
+      "enter experience with case management software",
+      "provide experience with case management software",
+      "required experience with case management software",
+      "what is your experience with case management software",
+      "experience with case management software required",
+      "experience with case management software optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "recordsExperience",
+    "section": "Court & Legal",
+    "title": "Records experience",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "records management experience",
+      "records experience",
+      "experience maintaining records",
+      "experience working with confidential records",
+      "your records management experience",
+      "applicant records management experience",
+      "candidate records management experience",
+      "please enter records management experience",
+      "please provide records management experience",
+      "enter records management experience",
+      "provide records management experience",
+      "required records management experience",
+      "what is your records management experience",
+      "records management experience required",
+      "records management experience optional",
+      "your records experience",
+      "applicant records experience",
+      "candidate records experience",
+      "please enter records experience",
+      "please provide records experience",
+      "enter records experience",
+      "provide records experience",
+      "required records experience",
+      "what is your records experience",
+      "records experience required",
+      "records experience optional",
+      "your experience maintaining records",
+      "applicant experience maintaining records",
+      "candidate experience maintaining records",
+      "please enter experience maintaining records",
+      "please provide experience maintaining records",
+      "enter experience maintaining records",
+      "provide experience maintaining records",
+      "required experience maintaining records",
+      "what is your experience maintaining records",
+      "experience maintaining records required",
+      "experience maintaining records optional",
+      "your experience working with confidential records",
+      "applicant experience working with confidential records",
+      "candidate experience working with confidential records",
+      "please enter experience working with confidential records",
+      "please provide experience working with confidential records",
+      "enter experience working with confidential records",
+      "provide experience working with confidential records",
+      "required experience working with confidential records",
+      "what is your experience working with confidential records",
+      "experience working with confidential records required",
+      "experience working with confidential records optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "dataEntryExperience",
+    "section": "Court & Legal",
+    "title": "Data entry experience",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "data entry experience",
+      "experience entering data",
+      "do you have data entry experience",
+      "experience with data entry",
+      "your data entry experience",
+      "applicant data entry experience",
+      "candidate data entry experience",
+      "please enter data entry experience",
+      "please provide data entry experience",
+      "enter data entry experience",
+      "provide data entry experience",
+      "required data entry experience",
+      "what is your data entry experience",
+      "data entry experience required",
+      "data entry experience optional",
+      "your experience entering data",
+      "applicant experience entering data",
+      "candidate experience entering data",
+      "please enter experience entering data",
+      "please provide experience entering data",
+      "enter experience entering data",
+      "provide experience entering data",
+      "required experience entering data",
+      "what is your experience entering data",
+      "experience entering data required",
+      "experience entering data optional",
+      "your experience with data entry",
+      "applicant experience with data entry",
+      "candidate experience with data entry",
+      "please enter experience with data entry",
+      "please provide experience with data entry",
+      "enter experience with data entry",
+      "provide experience with data entry",
+      "required experience with data entry",
+      "what is your experience with data entry",
+      "experience with data entry required",
+      "experience with data entry optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "customerServiceYears",
+    "section": "Court & Legal",
+    "title": "Years of customer service experience",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "years of customer service experience",
+      "customer service experience years",
+      "how many years of customer service experience do you have",
+      "your years of customer service experience",
+      "applicant years of customer service experience",
+      "candidate years of customer service experience",
+      "please enter years of customer service experience",
+      "please provide years of customer service experience",
+      "enter years of customer service experience",
+      "provide years of customer service experience",
+      "required years of customer service experience",
+      "what is your years of customer service experience",
+      "years of customer service experience required",
+      "years of customer service experience optional",
+      "your customer service experience years",
+      "applicant customer service experience years",
+      "candidate customer service experience years",
+      "please enter customer service experience years",
+      "please provide customer service experience years",
+      "enter customer service experience years",
+      "provide customer service experience years",
+      "required customer service experience years",
+      "what is your customer service experience years",
+      "customer service experience years required",
+      "customer service experience years optional",
+      "how many years of customer service experience do you have required",
+      "how many years of customer service experience do you have optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "customerServiceExperience",
+    "section": "Court & Legal",
+    "title": "Customer service experience",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "customer service experience",
+      "describe your customer service experience",
+      "experience assisting the public",
+      "experience with public contact",
+      "your customer service experience",
+      "applicant customer service experience",
+      "candidate customer service experience",
+      "please enter customer service experience",
+      "please provide customer service experience",
+      "enter customer service experience",
+      "provide customer service experience",
+      "required customer service experience",
+      "what is your customer service experience",
+      "customer service experience required",
+      "customer service experience optional",
+      "your describe your customer service experience",
+      "applicant describe your customer service experience",
+      "candidate describe your customer service experience",
+      "please enter describe your customer service experience",
+      "please provide describe your customer service experience",
+      "enter describe your customer service experience",
+      "provide describe your customer service experience",
+      "required describe your customer service experience",
+      "what is your describe your customer service experience",
+      "describe your customer service experience required",
+      "describe your customer service experience optional",
+      "your experience assisting the public",
+      "applicant experience assisting the public",
+      "candidate experience assisting the public",
+      "please enter experience assisting the public",
+      "please provide experience assisting the public",
+      "enter experience assisting the public",
+      "provide experience assisting the public",
+      "required experience assisting the public",
+      "what is your experience assisting the public",
+      "experience assisting the public required",
+      "experience assisting the public optional",
+      "your experience with public contact",
+      "applicant experience with public contact",
+      "candidate experience with public contact",
+      "please enter experience with public contact",
+      "please provide experience with public contact",
+      "enter experience with public contact",
+      "provide experience with public contact",
+      "required experience with public contact",
+      "what is your experience with public contact",
+      "experience with public contact required",
+      "experience with public contact optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "confidentialityExperience",
+    "section": "Court & Legal",
+    "title": "Handling confidential information",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "experience handling confidential information",
+      "describe experience with confidential information",
+      "maintaining confidentiality",
+      "how do you maintain confidentiality",
+      "your experience handling confidential information",
+      "applicant experience handling confidential information",
+      "candidate experience handling confidential information",
+      "please enter experience handling confidential information",
+      "please provide experience handling confidential information",
+      "enter experience handling confidential information",
+      "provide experience handling confidential information",
+      "required experience handling confidential information",
+      "what is your experience handling confidential information",
+      "experience handling confidential information required",
+      "experience handling confidential information optional",
+      "your describe experience with confidential information",
+      "applicant describe experience with confidential information",
+      "candidate describe experience with confidential information",
+      "please enter describe experience with confidential information",
+      "please provide describe experience with confidential information",
+      "enter describe experience with confidential information",
+      "provide describe experience with confidential information",
+      "required describe experience with confidential information",
+      "what is your describe experience with confidential information",
+      "describe experience with confidential information required",
+      "describe experience with confidential information optional",
+      "your maintaining confidentiality",
+      "applicant maintaining confidentiality",
+      "candidate maintaining confidentiality",
+      "please enter maintaining confidentiality",
+      "please provide maintaining confidentiality",
+      "enter maintaining confidentiality",
+      "provide maintaining confidentiality",
+      "required maintaining confidentiality",
+      "what is your maintaining confidentiality",
+      "maintaining confidentiality required",
+      "maintaining confidentiality optional",
+      "how do you maintain confidentiality required",
+      "how do you maintain confidentiality optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "documentExperience",
+    "section": "Court & Legal",
+    "title": "Document processing experience",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "document processing experience",
+      "document management experience",
+      "experience reviewing documents",
+      "experience preparing documents",
+      "your document processing experience",
+      "applicant document processing experience",
+      "candidate document processing experience",
+      "please enter document processing experience",
+      "please provide document processing experience",
+      "enter document processing experience",
+      "provide document processing experience",
+      "required document processing experience",
+      "what is your document processing experience",
+      "document processing experience required",
+      "document processing experience optional",
+      "your document management experience",
+      "applicant document management experience",
+      "candidate document management experience",
+      "please enter document management experience",
+      "please provide document management experience",
+      "enter document management experience",
+      "provide document management experience",
+      "required document management experience",
+      "what is your document management experience",
+      "document management experience required",
+      "document management experience optional",
+      "your experience reviewing documents",
+      "applicant experience reviewing documents",
+      "candidate experience reviewing documents",
+      "please enter experience reviewing documents",
+      "please provide experience reviewing documents",
+      "enter experience reviewing documents",
+      "provide experience reviewing documents",
+      "required experience reviewing documents",
+      "what is your experience reviewing documents",
+      "experience reviewing documents required",
+      "experience reviewing documents optional",
+      "your experience preparing documents",
+      "applicant experience preparing documents",
+      "candidate experience preparing documents",
+      "please enter experience preparing documents",
+      "please provide experience preparing documents",
+      "enter experience preparing documents",
+      "provide experience preparing documents",
+      "required experience preparing documents",
+      "what is your experience preparing documents",
+      "experience preparing documents required",
+      "experience preparing documents optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "calendarExperience",
+    "section": "Court & Legal",
+    "title": "Scheduling and calendar experience",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "calendar management experience",
+      "scheduling experience",
+      "experience scheduling appointments",
+      "experience managing calendars",
+      "your calendar management experience",
+      "applicant calendar management experience",
+      "candidate calendar management experience",
+      "please enter calendar management experience",
+      "please provide calendar management experience",
+      "enter calendar management experience",
+      "provide calendar management experience",
+      "required calendar management experience",
+      "what is your calendar management experience",
+      "calendar management experience required",
+      "calendar management experience optional",
+      "your scheduling experience",
+      "applicant scheduling experience",
+      "candidate scheduling experience",
+      "please enter scheduling experience",
+      "please provide scheduling experience",
+      "enter scheduling experience",
+      "provide scheduling experience",
+      "required scheduling experience",
+      "what is your scheduling experience",
+      "scheduling experience required",
+      "scheduling experience optional",
+      "your experience scheduling appointments",
+      "applicant experience scheduling appointments",
+      "candidate experience scheduling appointments",
+      "please enter experience scheduling appointments",
+      "please provide experience scheduling appointments",
+      "enter experience scheduling appointments",
+      "provide experience scheduling appointments",
+      "required experience scheduling appointments",
+      "what is your experience scheduling appointments",
+      "experience scheduling appointments required",
+      "experience scheduling appointments optional",
+      "your experience managing calendars",
+      "applicant experience managing calendars",
+      "candidate experience managing calendars",
+      "please enter experience managing calendars",
+      "please provide experience managing calendars",
+      "enter experience managing calendars",
+      "provide experience managing calendars",
+      "required experience managing calendars",
+      "what is your experience managing calendars",
+      "experience managing calendars required",
+      "experience managing calendars optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "wordLevel",
+    "section": "Court & Legal",
+    "title": "Microsoft Word proficiency",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "microsoft word proficiency",
+      "word skill level",
+      "proficiency in microsoft word",
+      "what is your level of proficiency with microsoft word",
+      "your microsoft word proficiency",
+      "applicant microsoft word proficiency",
+      "candidate microsoft word proficiency",
+      "please enter microsoft word proficiency",
+      "please provide microsoft word proficiency",
+      "enter microsoft word proficiency",
+      "provide microsoft word proficiency",
+      "required microsoft word proficiency",
+      "what is your microsoft word proficiency",
+      "microsoft word proficiency required",
+      "microsoft word proficiency optional",
+      "your word skill level",
+      "applicant word skill level",
+      "candidate word skill level",
+      "please enter word skill level",
+      "please provide word skill level",
+      "enter word skill level",
+      "provide word skill level",
+      "required word skill level",
+      "what is your word skill level",
+      "word skill level required",
+      "word skill level optional",
+      "your proficiency in microsoft word",
+      "applicant proficiency in microsoft word",
+      "candidate proficiency in microsoft word",
+      "please enter proficiency in microsoft word",
+      "please provide proficiency in microsoft word",
+      "enter proficiency in microsoft word",
+      "provide proficiency in microsoft word",
+      "required proficiency in microsoft word",
+      "what is your proficiency in microsoft word",
+      "proficiency in microsoft word required",
+      "proficiency in microsoft word optional",
+      "your what is your level of proficiency with microsoft word",
+      "applicant what is your level of proficiency with microsoft word",
+      "candidate what is your level of proficiency with microsoft word",
+      "please enter what is your level of proficiency with microsoft word",
+      "please provide what is your level of proficiency with microsoft word",
+      "enter what is your level of proficiency with microsoft word",
+      "provide what is your level of proficiency with microsoft word",
+      "required what is your level of proficiency with microsoft word",
+      "what is your what is your level of proficiency with microsoft word",
+      "what is your level of proficiency with microsoft word required",
+      "what is your level of proficiency with microsoft word optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "excelLevel",
+    "section": "Court & Legal",
+    "title": "Microsoft Excel proficiency",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "microsoft excel proficiency",
+      "excel skill level",
+      "proficiency in microsoft excel",
+      "what is your level of proficiency with microsoft excel",
+      "your microsoft excel proficiency",
+      "applicant microsoft excel proficiency",
+      "candidate microsoft excel proficiency",
+      "please enter microsoft excel proficiency",
+      "please provide microsoft excel proficiency",
+      "enter microsoft excel proficiency",
+      "provide microsoft excel proficiency",
+      "required microsoft excel proficiency",
+      "what is your microsoft excel proficiency",
+      "microsoft excel proficiency required",
+      "microsoft excel proficiency optional",
+      "your excel skill level",
+      "applicant excel skill level",
+      "candidate excel skill level",
+      "please enter excel skill level",
+      "please provide excel skill level",
+      "enter excel skill level",
+      "provide excel skill level",
+      "required excel skill level",
+      "what is your excel skill level",
+      "excel skill level required",
+      "excel skill level optional",
+      "your proficiency in microsoft excel",
+      "applicant proficiency in microsoft excel",
+      "candidate proficiency in microsoft excel",
+      "please enter proficiency in microsoft excel",
+      "please provide proficiency in microsoft excel",
+      "enter proficiency in microsoft excel",
+      "provide proficiency in microsoft excel",
+      "required proficiency in microsoft excel",
+      "what is your proficiency in microsoft excel",
+      "proficiency in microsoft excel required",
+      "proficiency in microsoft excel optional",
+      "your what is your level of proficiency with microsoft excel",
+      "applicant what is your level of proficiency with microsoft excel",
+      "candidate what is your level of proficiency with microsoft excel",
+      "please enter what is your level of proficiency with microsoft excel",
+      "please provide what is your level of proficiency with microsoft excel",
+      "enter what is your level of proficiency with microsoft excel",
+      "provide what is your level of proficiency with microsoft excel",
+      "required what is your level of proficiency with microsoft excel",
+      "what is your what is your level of proficiency with microsoft excel",
+      "what is your level of proficiency with microsoft excel required",
+      "what is your level of proficiency with microsoft excel optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "outlookLevel",
+    "section": "Court & Legal",
+    "title": "Microsoft Outlook proficiency",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "microsoft outlook proficiency",
+      "outlook skill level",
+      "proficiency in microsoft outlook",
+      "your microsoft outlook proficiency",
+      "applicant microsoft outlook proficiency",
+      "candidate microsoft outlook proficiency",
+      "please enter microsoft outlook proficiency",
+      "please provide microsoft outlook proficiency",
+      "enter microsoft outlook proficiency",
+      "provide microsoft outlook proficiency",
+      "required microsoft outlook proficiency",
+      "what is your microsoft outlook proficiency",
+      "microsoft outlook proficiency required",
+      "microsoft outlook proficiency optional",
+      "your outlook skill level",
+      "applicant outlook skill level",
+      "candidate outlook skill level",
+      "please enter outlook skill level",
+      "please provide outlook skill level",
+      "enter outlook skill level",
+      "provide outlook skill level",
+      "required outlook skill level",
+      "what is your outlook skill level",
+      "outlook skill level required",
+      "outlook skill level optional",
+      "your proficiency in microsoft outlook",
+      "applicant proficiency in microsoft outlook",
+      "candidate proficiency in microsoft outlook",
+      "please enter proficiency in microsoft outlook",
+      "please provide proficiency in microsoft outlook",
+      "enter proficiency in microsoft outlook",
+      "provide proficiency in microsoft outlook",
+      "required proficiency in microsoft outlook",
+      "what is your proficiency in microsoft outlook",
+      "proficiency in microsoft outlook required",
+      "proficiency in microsoft outlook optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "computerSkills",
+    "section": "Court & Legal",
+    "title": "Computer skills",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "computer skills",
+      "describe your computer skills",
+      "computer proficiency",
+      "software experience",
+      "list computer programs you are proficient in",
+      "your computer skills",
+      "applicant computer skills",
+      "candidate computer skills",
+      "please enter computer skills",
+      "please provide computer skills",
+      "enter computer skills",
+      "provide computer skills",
+      "required computer skills",
+      "what is your computer skills",
+      "computer skills required",
+      "computer skills optional",
+      "your describe your computer skills",
+      "applicant describe your computer skills",
+      "candidate describe your computer skills",
+      "please enter describe your computer skills",
+      "please provide describe your computer skills",
+      "enter describe your computer skills",
+      "provide describe your computer skills",
+      "required describe your computer skills",
+      "what is your describe your computer skills",
+      "describe your computer skills required",
+      "describe your computer skills optional",
+      "your computer proficiency",
+      "applicant computer proficiency",
+      "candidate computer proficiency",
+      "please enter computer proficiency",
+      "please provide computer proficiency",
+      "enter computer proficiency",
+      "provide computer proficiency",
+      "required computer proficiency",
+      "what is your computer proficiency",
+      "computer proficiency required",
+      "computer proficiency optional",
+      "your software experience",
+      "applicant software experience",
+      "candidate software experience",
+      "please enter software experience",
+      "please provide software experience",
+      "enter software experience",
+      "provide software experience",
+      "required software experience",
+      "what is your software experience",
+      "software experience required",
+      "software experience optional",
+      "your list computer programs you are proficient in",
+      "applicant list computer programs you are proficient in",
+      "candidate list computer programs you are proficient in",
+      "please enter list computer programs you are proficient in",
+      "please provide list computer programs you are proficient in",
+      "enter list computer programs you are proficient in",
+      "provide list computer programs you are proficient in",
+      "required list computer programs you are proficient in",
+      "what is your list computer programs you are proficient in",
+      "list computer programs you are proficient in required",
+      "list computer programs you are proficient in optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "supervisoryYears",
+    "section": "Court & Legal",
+    "title": "Years of supervisory experience",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "years of supervisory experience",
+      "how many years of supervisory experience do you have",
+      "supervisory experience years",
+      "your years of supervisory experience",
+      "applicant years of supervisory experience",
+      "candidate years of supervisory experience",
+      "please enter years of supervisory experience",
+      "please provide years of supervisory experience",
+      "enter years of supervisory experience",
+      "provide years of supervisory experience",
+      "required years of supervisory experience",
+      "what is your years of supervisory experience",
+      "years of supervisory experience required",
+      "years of supervisory experience optional",
+      "how many years of supervisory experience do you have required",
+      "how many years of supervisory experience do you have optional",
+      "your supervisory experience years",
+      "applicant supervisory experience years",
+      "candidate supervisory experience years",
+      "please enter supervisory experience years",
+      "please provide supervisory experience years",
+      "enter supervisory experience years",
+      "provide supervisory experience years",
+      "required supervisory experience years",
+      "what is your supervisory experience years",
+      "supervisory experience years required",
+      "supervisory experience years optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "leadershipExperience",
+    "section": "Court & Legal",
+    "title": "Leadership experience",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "leadership experience",
+      "describe your leadership experience",
+      "experience supervising employees",
+      "experience leading a team",
+      "your leadership experience",
+      "applicant leadership experience",
+      "candidate leadership experience",
+      "please enter leadership experience",
+      "please provide leadership experience",
+      "enter leadership experience",
+      "provide leadership experience",
+      "required leadership experience",
+      "what is your leadership experience",
+      "leadership experience required",
+      "leadership experience optional",
+      "your describe your leadership experience",
+      "applicant describe your leadership experience",
+      "candidate describe your leadership experience",
+      "please enter describe your leadership experience",
+      "please provide describe your leadership experience",
+      "enter describe your leadership experience",
+      "provide describe your leadership experience",
+      "required describe your leadership experience",
+      "what is your describe your leadership experience",
+      "describe your leadership experience required",
+      "describe your leadership experience optional",
+      "your experience supervising employees",
+      "applicant experience supervising employees",
+      "candidate experience supervising employees",
+      "please enter experience supervising employees",
+      "please provide experience supervising employees",
+      "enter experience supervising employees",
+      "provide experience supervising employees",
+      "required experience supervising employees",
+      "what is your experience supervising employees",
+      "experience supervising employees required",
+      "experience supervising employees optional",
+      "your experience leading a team",
+      "applicant experience leading a team",
+      "candidate experience leading a team",
+      "please enter experience leading a team",
+      "please provide experience leading a team",
+      "enter experience leading a team",
+      "provide experience leading a team",
+      "required experience leading a team",
+      "what is your experience leading a team",
+      "experience leading a team required",
+      "experience leading a team optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "publicContact",
+    "section": "Court & Legal",
+    "title": "Public-facing work experience",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "public contact experience",
+      "experience dealing with the public",
+      "describe your experience interacting with the public",
+      "your public contact experience",
+      "applicant public contact experience",
+      "candidate public contact experience",
+      "please enter public contact experience",
+      "please provide public contact experience",
+      "enter public contact experience",
+      "provide public contact experience",
+      "required public contact experience",
+      "what is your public contact experience",
+      "public contact experience required",
+      "public contact experience optional",
+      "your experience dealing with the public",
+      "applicant experience dealing with the public",
+      "candidate experience dealing with the public",
+      "please enter experience dealing with the public",
+      "please provide experience dealing with the public",
+      "enter experience dealing with the public",
+      "provide experience dealing with the public",
+      "required experience dealing with the public",
+      "what is your experience dealing with the public",
+      "experience dealing with the public required",
+      "experience dealing with the public optional",
+      "your describe your experience interacting with the public",
+      "applicant describe your experience interacting with the public",
+      "candidate describe your experience interacting with the public",
+      "please enter describe your experience interacting with the public",
+      "please provide describe your experience interacting with the public",
+      "enter describe your experience interacting with the public",
+      "provide describe your experience interacting with the public",
+      "required describe your experience interacting with the public",
+      "what is your describe your experience interacting with the public",
+      "describe your experience interacting with the public required",
+      "describe your experience interacting with the public optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "bilingual",
+    "section": "Court & Legal",
+    "title": "Bilingual ability",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "are you bilingual",
+      "bilingual ability",
+      "do you speak more than one language",
+      "your bilingual ability",
+      "applicant bilingual ability",
+      "candidate bilingual ability",
+      "please enter bilingual ability",
+      "please provide bilingual ability",
+      "enter bilingual ability",
+      "provide bilingual ability",
+      "required bilingual ability",
+      "what is your bilingual ability",
+      "bilingual ability required",
+      "bilingual ability optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "collegeCredits",
+    "section": "Court & Legal",
+    "title": "College credits completed",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "college credits",
+      "number of college credits completed",
+      "college credit hours",
+      "semester hours completed",
+      "your college credits",
+      "applicant college credits",
+      "candidate college credits",
+      "please enter college credits",
+      "please provide college credits",
+      "enter college credits",
+      "provide college credits",
+      "required college credits",
+      "what is your college credits",
+      "college credits required",
+      "college credits optional",
+      "your number of college credits completed",
+      "applicant number of college credits completed",
+      "candidate number of college credits completed",
+      "please enter number of college credits completed",
+      "please provide number of college credits completed",
+      "enter number of college credits completed",
+      "provide number of college credits completed",
+      "required number of college credits completed",
+      "what is your number of college credits completed",
+      "number of college credits completed required",
+      "number of college credits completed optional",
+      "your college credit hours",
+      "applicant college credit hours",
+      "candidate college credit hours",
+      "please enter college credit hours",
+      "please provide college credit hours",
+      "enter college credit hours",
+      "provide college credit hours",
+      "required college credit hours",
+      "what is your college credit hours",
+      "college credit hours required",
+      "college credit hours optional",
+      "your semester hours completed",
+      "applicant semester hours completed",
+      "candidate semester hours completed",
+      "please enter semester hours completed",
+      "please provide semester hours completed",
+      "enter semester hours completed",
+      "provide semester hours completed",
+      "required semester hours completed",
+      "what is your semester hours completed",
+      "semester hours completed required",
+      "semester hours completed optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "degreeStatus",
+    "section": "Court & Legal",
+    "title": "Degree program status",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "degree program status",
+      "current enrollment",
+      "are you currently enrolled in college",
+      "college enrollment status",
+      "your degree program status",
+      "applicant degree program status",
+      "candidate degree program status",
+      "please enter degree program status",
+      "please provide degree program status",
+      "enter degree program status",
+      "provide degree program status",
+      "required degree program status",
+      "what is your degree program status",
+      "degree program status required",
+      "degree program status optional",
+      "your current enrollment",
+      "applicant current enrollment",
+      "candidate current enrollment",
+      "please enter current enrollment",
+      "please provide current enrollment",
+      "enter current enrollment",
+      "provide current enrollment",
+      "required current enrollment",
+      "what is your current enrollment",
+      "current enrollment required",
+      "current enrollment optional",
+      "your college enrollment status",
+      "applicant college enrollment status",
+      "candidate college enrollment status",
+      "please enter college enrollment status",
+      "please provide college enrollment status",
+      "enter college enrollment status",
+      "provide college enrollment status",
+      "required college enrollment status",
+      "what is your college enrollment status",
+      "college enrollment status required",
+      "college enrollment status optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "coursework",
+    "section": "Court & Legal",
+    "title": "Relevant coursework",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "relevant coursework",
+      "coursework completed",
+      "coursework relevant to the position",
+      "your relevant coursework",
+      "applicant relevant coursework",
+      "candidate relevant coursework",
+      "please enter relevant coursework",
+      "please provide relevant coursework",
+      "enter relevant coursework",
+      "provide relevant coursework",
+      "required relevant coursework",
+      "what is your relevant coursework",
+      "relevant coursework required",
+      "relevant coursework optional",
+      "your coursework completed",
+      "applicant coursework completed",
+      "candidate coursework completed",
+      "please enter coursework completed",
+      "please provide coursework completed",
+      "enter coursework completed",
+      "provide coursework completed",
+      "required coursework completed",
+      "what is your coursework completed",
+      "coursework completed required",
+      "coursework completed optional",
+      "your coursework relevant to the position",
+      "applicant coursework relevant to the position",
+      "candidate coursework relevant to the position",
+      "please enter coursework relevant to the position",
+      "please provide coursework relevant to the position",
+      "enter coursework relevant to the position",
+      "provide coursework relevant to the position",
+      "required coursework relevant to the position",
+      "what is your coursework relevant to the position",
+      "coursework relevant to the position required",
+      "coursework relevant to the position optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "careerInterest",
+    "section": "Court & Legal",
+    "title": "Interest in this role (review each job)",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "why are you interested in this position",
+      "why do you want this job",
+      "why are you interested in working with us",
+      "why do you want to work here",
+      "your why are you interested in this position",
+      "applicant why are you interested in this position",
+      "candidate why are you interested in this position",
+      "please enter why are you interested in this position",
+      "please provide why are you interested in this position",
+      "enter why are you interested in this position",
+      "provide why are you interested in this position",
+      "required why are you interested in this position",
+      "what is your why are you interested in this position",
+      "why are you interested in this position required",
+      "why are you interested in this position optional",
+      "your why do you want this job",
+      "applicant why do you want this job",
+      "candidate why do you want this job",
+      "please enter why do you want this job",
+      "please provide why do you want this job",
+      "enter why do you want this job",
+      "provide why do you want this job",
+      "required why do you want this job",
+      "what is your why do you want this job",
+      "why do you want this job required",
+      "why do you want this job optional",
+      "your why are you interested in working with us",
+      "applicant why are you interested in working with us",
+      "candidate why are you interested in working with us",
+      "please enter why are you interested in working with us",
+      "please provide why are you interested in working with us",
+      "enter why are you interested in working with us",
+      "provide why are you interested in working with us",
+      "required why are you interested in working with us",
+      "what is your why are you interested in working with us",
+      "why are you interested in working with us required",
+      "why are you interested in working with us optional",
+      "your why do you want to work here",
+      "applicant why do you want to work here",
+      "candidate why do you want to work here",
+      "please enter why do you want to work here",
+      "please provide why do you want to work here",
+      "enter why do you want to work here",
+      "provide why do you want to work here",
+      "required why do you want to work here",
+      "what is your why do you want to work here",
+      "why do you want to work here required",
+      "why do you want to work here optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "strengths",
+    "section": "Court & Legal",
+    "title": "Relevant strengths (review each job)",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "what are your strengths",
+      "describe your strengths",
+      "what makes you qualified for this position",
+      "why should we hire you",
+      "your what are your strengths",
+      "applicant what are your strengths",
+      "candidate what are your strengths",
+      "please enter what are your strengths",
+      "please provide what are your strengths",
+      "enter what are your strengths",
+      "provide what are your strengths",
+      "required what are your strengths",
+      "what is your what are your strengths",
+      "what are your strengths required",
+      "what are your strengths optional",
+      "your describe your strengths",
+      "applicant describe your strengths",
+      "candidate describe your strengths",
+      "please enter describe your strengths",
+      "please provide describe your strengths",
+      "enter describe your strengths",
+      "provide describe your strengths",
+      "required describe your strengths",
+      "what is your describe your strengths",
+      "describe your strengths required",
+      "describe your strengths optional",
+      "your what makes you qualified for this position",
+      "applicant what makes you qualified for this position",
+      "candidate what makes you qualified for this position",
+      "please enter what makes you qualified for this position",
+      "please provide what makes you qualified for this position",
+      "enter what makes you qualified for this position",
+      "provide what makes you qualified for this position",
+      "required what makes you qualified for this position",
+      "what is your what makes you qualified for this position",
+      "what makes you qualified for this position required",
+      "what makes you qualified for this position optional",
+      "your why should we hire you",
+      "applicant why should we hire you",
+      "candidate why should we hire you",
+      "please enter why should we hire you",
+      "please provide why should we hire you",
+      "enter why should we hire you",
+      "provide why should we hire you",
+      "required why should we hire you",
+      "what is your why should we hire you",
+      "why should we hire you required",
+      "why should we hire you optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "workUnderPressure",
+    "section": "Court & Legal",
+    "title": "Working under pressure (review each job)",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "describe a time you worked under pressure",
+      "how do you handle pressure",
+      "how do you prioritize competing deadlines",
+      "your describe a time you worked under pressure",
+      "applicant describe a time you worked under pressure",
+      "candidate describe a time you worked under pressure",
+      "please enter describe a time you worked under pressure",
+      "please provide describe a time you worked under pressure",
+      "enter describe a time you worked under pressure",
+      "provide describe a time you worked under pressure",
+      "required describe a time you worked under pressure",
+      "what is your describe a time you worked under pressure",
+      "describe a time you worked under pressure required",
+      "describe a time you worked under pressure optional",
+      "how do you handle pressure required",
+      "how do you handle pressure optional",
+      "how do you prioritize competing deadlines required",
+      "how do you prioritize competing deadlines optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "accuracyExperience",
+    "section": "Court & Legal",
+    "title": "Accuracy and attention to detail (review each job)",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "how do you ensure accuracy",
+      "describe your attention to detail",
+      "how do you ensure your work is accurate",
+      "how do you ensure accuracy required",
+      "how do you ensure accuracy optional",
+      "your describe your attention to detail",
+      "applicant describe your attention to detail",
+      "candidate describe your attention to detail",
+      "please enter describe your attention to detail",
+      "please provide describe your attention to detail",
+      "enter describe your attention to detail",
+      "provide describe your attention to detail",
+      "required describe your attention to detail",
+      "what is your describe your attention to detail",
+      "describe your attention to detail required",
+      "describe your attention to detail optional",
+      "how do you ensure your work is accurate required",
+      "how do you ensure your work is accurate optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "cashHandlingExperience",
+    "section": "Court & Legal",
+    "title": "Cash handling experience",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "cash handling experience",
+      "experience handling cash",
+      "experience reconciling cash drawers",
+      "experience with cash registers",
+      "your cash handling experience",
+      "applicant cash handling experience",
+      "candidate cash handling experience",
+      "please enter cash handling experience",
+      "please provide cash handling experience",
+      "enter cash handling experience",
+      "provide cash handling experience",
+      "required cash handling experience",
+      "what is your cash handling experience",
+      "cash handling experience required",
+      "cash handling experience optional",
+      "your experience handling cash",
+      "applicant experience handling cash",
+      "candidate experience handling cash",
+      "please enter experience handling cash",
+      "please provide experience handling cash",
+      "enter experience handling cash",
+      "provide experience handling cash",
+      "required experience handling cash",
+      "what is your experience handling cash",
+      "experience handling cash required",
+      "experience handling cash optional",
+      "your experience reconciling cash drawers",
+      "applicant experience reconciling cash drawers",
+      "candidate experience reconciling cash drawers",
+      "please enter experience reconciling cash drawers",
+      "please provide experience reconciling cash drawers",
+      "enter experience reconciling cash drawers",
+      "provide experience reconciling cash drawers",
+      "required experience reconciling cash drawers",
+      "what is your experience reconciling cash drawers",
+      "experience reconciling cash drawers required",
+      "experience reconciling cash drawers optional",
+      "your experience with cash registers",
+      "applicant experience with cash registers",
+      "candidate experience with cash registers",
+      "please enter experience with cash registers",
+      "please provide experience with cash registers",
+      "enter experience with cash registers",
+      "provide experience with cash registers",
+      "required experience with cash registers",
+      "what is your experience with cash registers",
+      "experience with cash registers required",
+      "experience with cash registers optional"
+    ],
+    "mode": "review"
+  },
+  {
+    "key": "familiarCourtSystems",
+    "section": "Court & Legal",
+    "title": "Court systems familiarity (review each job)",
+    "tags": [
+      "court-legal",
+      "courthouse",
+      "legal-support",
+      "review"
+    ],
+    "aliases": [
+      "court systems familiarity",
+      "experience with court software",
+      "experience with court information systems",
+      "your court systems familiarity",
+      "applicant court systems familiarity",
+      "candidate court systems familiarity",
+      "please enter court systems familiarity",
+      "please provide court systems familiarity",
+      "enter court systems familiarity",
+      "provide court systems familiarity",
+      "required court systems familiarity",
+      "what is your court systems familiarity",
+      "court systems familiarity required",
+      "court systems familiarity optional",
+      "your experience with court software",
+      "applicant experience with court software",
+      "candidate experience with court software",
+      "please enter experience with court software",
+      "please provide experience with court software",
+      "enter experience with court software",
+      "provide experience with court software",
+      "required experience with court software",
+      "what is your experience with court software",
+      "experience with court software required",
+      "experience with court software optional",
+      "your experience with court information systems",
+      "applicant experience with court information systems",
+      "candidate experience with court information systems",
+      "please enter experience with court information systems",
+      "please provide experience with court information systems",
+      "enter experience with court information systems",
+      "provide experience with court information systems",
+      "required experience with court information systems",
+      "what is your experience with court information systems",
+      "experience with court information systems required",
+      "experience with court information systems optional"
+    ],
+    "mode": "review"
+  },
+  {
     "key": "dob",
     "section": "Sensitive",
     "title": "Date of birth (YYYY-MM-DD)",
+    "tags": [
+      "sensitive"
+    ],
     "aliases": [
       "date of birth",
       "birth date",
@@ -4347,6 +5997,9 @@
     "key": "ssn",
     "section": "Sensitive",
     "title": "US Social Security number",
+    "tags": [
+      "sensitive"
+    ],
     "aliases": [
       "social security number",
       "ssn",
@@ -4415,6 +6068,9 @@
     "key": "authorized",
     "section": "Review",
     "title": "Authorized to work in U.S. (review per form)",
+    "tags": [
+      "review"
+    ],
     "aliases": [
       "are you authorized to work in the united states",
       "legally authorized to work in the us",
@@ -4460,6 +6116,9 @@
     "key": "sponsorship",
     "section": "Review",
     "title": "Need sponsorship? (review per form)",
+    "tags": [
+      "review"
+    ],
     "aliases": [
       "will you require sponsorship",
       "visa sponsorship",
@@ -4507,6 +6166,9 @@
     "key": "adult",
     "section": "Review",
     "title": "Age 18+? (review per form)",
+    "tags": [
+      "review"
+    ],
     "aliases": [
       "are you at least 18 years old",
       "are you over 18",
@@ -4530,6 +6192,9 @@
     "key": "license",
     "section": "Review",
     "title": "Valid driver license? (review per form)",
+    "tags": [
+      "review"
+    ],
     "aliases": [
       "do you have a valid driver license",
       "drivers license",
@@ -4576,6 +6241,9 @@
     "key": "circuitEmployee",
     "section": "Review",
     "title": "Currently employed by circuit? (review per form)",
+    "tags": [
+      "review"
+    ],
     "aliases": [
       "currently employed by the eleventh judicial circuit",
       "are you currently employed by the eleventh judicial circuit",

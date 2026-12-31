@@ -22,6 +22,7 @@ jobs:
       - name: Test matching and web
         run: |
           npm test
+          node tools/content-manifest.mjs --check
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
           npm run test:browser
@@ -67,13 +68,13 @@ jobs:
           "$AAPT" dump badging "$APK" > "$RUNNER_TEMP/fugth-apply-apk.txt"
           grep -F "package: name='com.fugth.apply.autofill.preview'" "$RUNNER_TEMP/fugth-apply-apk.txt"
           grep -F "application-label:'FUGTH Apply Auto'" "$RUNNER_TEMP/fugth-apply-apk.txt"
-          grep -F "versionName='1.2.0-preview'" "$RUNNER_TEMP/fugth-apply-apk.txt"
+          grep -F "versionName='1.3.0-preview'" "$RUNNER_TEMP/fugth-apply-apk.txt"
           if grep -F "application-debuggable" "$RUNNER_TEMP/fugth-apply-apk.txt"; then echo "Reject debuggable APK"; exit 1; fi
           "$SIGNER" verify --verbose --print-certs "$APK"
           python3 - "$APK" <<'PY'
           import zipfile,sys,pathlib
           with zipfile.ZipFile(sys.argv[1]) as z:
-            for p in ('engine.js','schema.json','jobs.json','practice.html'):
+            for p in ('engine.js','schema.json','jobs.json','practice.html','content/update-manifest.json'):
               assert z.read('assets/'+p)==pathlib.Path(p).read_bytes(), p
             assert any(n.startswith('classes') and n.endswith('.dex') for n in z.namelist())
           print('Verified all bundled assets.')

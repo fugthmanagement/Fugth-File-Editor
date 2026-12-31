@@ -8,7 +8,7 @@ async function derive(s,salt){return crypto.subtle.deriveKey({name:'PBKDF2',salt
 function render(){ $('fields').replaceChildren();for(const section of [...new Set(eligible.map(f=>f.section))]){const d=make('details',undefined,$('fields'));make('summary',section,d);for(const f of eligible.filter(f=>f.section===section)){let l=make('label',f.title,d),n=make(['resumeText','skills','duties','coverLetter'].includes(f.key)?'textarea':'input',undefined,l);n.value=p[f.key]||'';n.autocomplete='off';n.oninput=()=>p[f.key]=n.value;}}}
 for(const f of eligible){const o=make('option',f.title,$('key'));o.value=f.key;}
 $('unlock').onclick=async()=>{try{let s=$('pass').value;if(s.length<10){message('Use at least 10 characters.');return;}let raw=localStorage.getItem(KEY);if(raw){let v=JSON.parse(raw),k=await derive(s,new Uint8Array(v.salt)),buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(v.iv)},k,new Uint8Array(v.cipher)),data=JSON.parse(new TextDecoder().decode(buf));p=data.p||{};maps=data.maps||{};trust=data.trust||{};memory=data.memory||{};ignored=data.ignored||{};}else{p={};maps={};trust={};memory={};ignored={};}pass=s;unlocked=true;$('pass').value='';$('workspace').hidden=false;render();message('Unlocked. Save encrypted to keep updates.');if(url&&trust[route(url)])startAuto();}catch{message('Wrong passphrase or vault unavailable.');}};
-async function saveVault(quiet=false){if(!unlocked)return;try{let salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await derive(pass,salt),safe=Object.fromEntries(eligible.map(f=>[f.key,p[f.key]||''])),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc(JSON.stringify({p:safe,maps,trust,memory,ignored})));localStorage.setItem(KEY,JSON.stringify({salt:[...salt],iv:[...iv],cipher:[...new Uint8Array(cipher)]}));if(!quiet)message('Saved encrypted in this extension only.');}catch{message('Vault save failed.');}}
+async function saveVault(quiet=false){if(!unlocked)return;try{let salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await derive(pass,salt),safe=Object.fromEntries(eligible.map(f=>[f.key,p[f.key]||''])),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc(JSON.stringify({p:safe,maps,trust,memory,ignored})));localStorage.setItem(KEY,JSON.stringify({salt:[...salt],iv:[...iv],cipher:[...new Uint8Array(cipher)]}));if(!quiet)message('Saved encrypted in this extension only.');return true;}catch{message('Vault save failed.');return false;}}
 $('save').onclick=()=>saveVault();
 $('lock').onclick=()=>{stopAuto();run++;p={};maps={};trust={};memory={};ignored={};pass='';unlocked=false;$('workspace').hidden=true;$('fields').replaceChildren();$('plan').replaceChildren();$('suggestions').replaceChildren();message('Locked.');};
 $('erase').onclick=()=>{if(confirm('Erase the encrypted extension vault?')){localStorage.removeItem(KEY);$('lock').click();}};
@@ -21,9 +21,9 @@ async function inject(){await chrome.scripting.executeScript({target:{tabId:tab.
 async function call(fn,args){const [r]=await chrome.scripting.executeScript({target:{tabId:tab.id,frameIds:[0]},func:fn,args});return r?.result;}
 function automaticValue(f){const label=f.memoryLabel;if(bucket(ignored,origin)[label])return '';const e=bucket(memory,origin)[label];const value=e?.key===f.key?e.value:f.mode==='safe'?p[f.key]:'';if(f.type==='radio'&&f.option.toLowerCase()!==String(value).trim().toLowerCase())return '';return value||'';}
 async function saveDrain(drain){
- if(!drain?.ok)return 0;let count=0;for(const e of drain.entries||[]){if(e.origin!==origin||bucket(ignored,origin)[e.label]||!eligible.some(f=>f.key===e.key)||!e.value||e.value.length>300)continue;
-  const m=bucket(memory,origin);if(m[e.label]?.value!==e.value){m[e.label]=e;count++;}}
- if(count)await saveVault(true);return count;
+ if(!drain?.ok)return 0;let saved=[];for(const e of drain.entries||[]){if(e.origin!==origin||bucket(ignored,origin)[e.label]||!eligible.some(f=>f.key===e.key)||!e.value||e.value.length>300)continue;
+  const m=bucket(memory,origin);if(m[e.label]?.value!==e.value){m[e.label]=e;saved.push(e);}}
+ if(saved.length&&await saveVault(true)){for(const e of saved)await call((s,m,u,e)=>globalThis.FUGTH_ENGINE.markSaved(s,m,u,e),[schema,maps[origin]||{},url,e]);return saved.length;}return 0;
 }
 async function startAuto(){
  if(!unlocked||autoOn)return;try{tab=await current();url=tab.url;origin=new URL(url).origin;if(!trust[route(url)])return;await inject();
@@ -32,7 +32,7 @@ async function startAuto(){
   autoOn=true;attempted=new Set();const epoch=++autoEpoch;$('auto').textContent='Auto on';message('Auto on for this route. Reopen this popup to save edits after it closes.');
   const loop=async()=>{if(epoch!==autoEpoch||!autoOn||!unlocked)return;try{
    const t=await current();if(t.id!==tab.id||t.url!==url||!trust[route(url)])throw Error('Active page changed');
-   const drain=await call(t=>globalThis[t]?.drain()||{ok:false},[SESSION_TOKEN]);let n=await saveDrain(drain);if(n)message('Remembered '+n+' answer(s).');
+   const drain=await call(t=>globalThis[t]?.drain()||{ok:false},[SESSION_TOKEN]);let n=await saveDrain(drain);if(n)message('Remembered '+n+' · Question & answer saved.');
    let scan=await call((s,m,u)=>globalThis.FUGTH_ENGINE.autoScan(s,m,u),[schema,maps[origin]||{},url]);if(!scan?.fields)throw Error('Unsafe application document');
    for(const f of scan.fields){if(epoch!==autoEpoch||!autoOn)break;const id=[f.memoryLabel,f.index,f.option].join('|'),value=automaticValue(f);if(!value||attempted.has(id))continue;attempted.add(id);let r=await call((s,m,u,f,v)=>globalThis.FUGTH_ENGINE.autoApply(s,m,u,f,v),[schema,maps[origin]||{},url,f,value]);if(r?.ok)message('Auto filled '+f.label+'. Review manually.');await new Promise(ok=>setTimeout(ok,250));}
    if(epoch===autoEpoch&&autoOn)setTimeout(loop,650);
