@@ -25,6 +25,7 @@ jobs:
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
           npm run test:browser
+          npm run test:extension
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

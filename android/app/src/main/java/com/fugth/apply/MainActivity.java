@@ -40,7 +40,7 @@ public class MainActivity extends Activity {
   vault=new Vault(this);try{engine=asset("engine.js");schema=new JSONArray(asset("schema.json"));jobs=new JSONArray(asset("jobs.json"));}catch(Exception e){finish();return;}
   try{data=vault.read();}catch(Exception e){vaultOK=false;}
   LinearLayout root=column();root.setBackgroundColor(bg);root.setPadding(dp(8),dp(4),dp(8),dp(3));
-  LinearLayout head=row();TextView title=txt("FUGTH / APPLY",19,mint);head.addView(title,new LinearLayout.LayoutParams(0,dp(40),1));head.addView(button("Profile",this::profileMenu));head.addView(button("Jobs",this::jobsMenu));root.addView(head);
+  LinearLayout head=row();TextView title=txt("FUGTH / APPLY",19,mint);head.addView(title,new LinearLayout.LayoutParams(0,dp(40),1));head.addView(button("Profile",this::profileMenu));head.addView(button("Jobs",this::jobsMenu));head.addView(button("⋮",this::browserMenu));root.addView(head);
   LinearLayout nav=row();nav.addView(button("‹",()->{cancelFill();if(web.canGoBack())web.goBack();}));nav.addView(button("›",()->{cancelFill();if(web.canGoForward())web.goForward();}));
   address=new EditText(this);address.setTextSize(13);address.setSingleLine(true);address.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_URI);address.setHint("Paste an HTTPS job link");address.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_GO);address.setOnEditorActionListener((v,a,e)->{navigate(address.getText().toString());return true;});nav.addView(address,new LinearLayout.LayoutParams(0,dp(48),1));nav.addView(button("Go",()->navigate(address.getText().toString())));root.addView(nav);
   origin=txt("Local practice • no real submission",12,mint);root.addView(origin);
@@ -132,8 +132,22 @@ public class MainActivity extends Activity {
   Iterator<String> it=p.keys();while(it.hasNext()){String key=it.next();CheckBox check=new CheckBox(this);check.setText(fieldDef(key).optString("title"));check.setChecked(false);l.addView(check);EditText e=new EditText(this);e.setText(p.optString(key));e.setTextSize(14);e.setMaxLines(key.equals("resumeText")?8:2);l.addView(e);checks.put(key,check);fields.put(key,e);}
   new AlertDialog.Builder(this).setTitle("Review extracted resume suggestions").setView(sc).setNegativeButton("Cancel",null).setPositiveButton("Save checked",(d,w)->{for(String k:fields.keySet())if(checks.get(k).isChecked())try{profile().put(k,fields.get(k).getText().toString());}catch(Exception ignored){}if(persist())notice("Reviewed resume information saved.");}).show();
  }
+ private void browserMenu(){
+  new AlertDialog.Builder(this).setTitle("Browser tools").setItems(new String[]{"Open current page in system browser","Copy a field label (no answer)","Local practice form"},(d,i)->{
+   if(i==0){String url=web.getUrl();if(!valid(url)||PRACTICE.equals(url)){notice("Open a real HTTPS job page first.");return;}try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(Exception e){notice("No external browser available.");}}
+   else if(i==1)copyLabel();else navigate(PRACTICE);
+  }).show();
+ }
+ private void copyLabel(){
+  cancelFill();scanMeta((r,page)->{JSONArray a=r.optJSONArray("fields");if(a==null||a.length()==0){notice("No visible labels.");return;}ArrayList<String> names=new ArrayList<>();
+   for(int i=0;i<a.length();i++){String label=a.optJSONObject(i).optString("label");if(!label.isEmpty())names.add(label);}
+   new AlertDialog.Builder(this).setTitle("Choose a label to report").setItems(names.toArray(new String[0]),(d,i)->{
+    String label=names.get(i);new AlertDialog.Builder(this).setTitle("Copy this label only?").setMessage(label+"\n\nNo answer or profile data will be copied. Check that the label itself contains no private information.").setNegativeButton("Cancel",null).setPositiveButton("Copy label",(a2,b)->{((android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Field label",label));notice("Label copied. You can report the mismatch without revealing your data.");}).show();
+   }).show();
+  });
+ }
  private void jobsMenu(){
-  ArrayList<String> names=new ArrayList<>();names.add("Local practice form (fake data only)");for(int i=0;i<jobs.length();i++){JSONObject j=jobs.optJSONObject(i);String label=j.optString("title")+"\n"+j.optString("employer");String deadline=j.optString("deadline");if(!deadline.isEmpty())try{label+=java.time.Instant.parse(deadline).isBefore(java.time.Instant.now())?" · deadline passed":" · closes Dec 31 (ET)";}catch(Exception ignored){}names.add(label);}
+  ArrayList<String> names=new ArrayList<>();names.add("Local practice form (fake data only)");for(int i=0;i<jobs.length();i++){JSONObject j=jobs.optJSONObject(i);String label=j.optString("title")+"\n"+j.optString("employer");String deadline=j.optString("deadline");if(!deadline.isEmpty())try{label+=java.time.Instant.parse(deadline).isBefore(java.time.Instant.now())?" · deadline passed":" · closes "+java.time.format.DateTimeFormatter.ofPattern("MMM d, h:mm a",Locale.US).withZone(java.time.ZoneId.of("America/New_York")).format(java.time.Instant.parse(deadline))+" ET";}catch(Exception ignored){}names.add(label);}
   new AlertDialog.Builder(this).setTitle("Job links · confirm current availability").setItems(names.toArray(new String[0]),(d,i)->navigate(i==0?PRACTICE:jobs.optJSONObject(i-1).optString("url"))).show();
  }
  @Override public void onBackPressed(){cancelFill();if(web.canGoBack())web.goBack();else super.onBackPressed();}

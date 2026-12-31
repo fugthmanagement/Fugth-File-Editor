@@ -30,6 +30,10 @@ final class ResumeImport {
   JSONObject r=new JSONObject();String[] lines=t.split("\\r?\\n");
   for(String l:lines){l=l.trim();if(l.isEmpty())continue;if(l.matches("[\\p{L}][\\p{L}'’\\-]+(?: +[\\p{L}][\\p{L}'’\\-]+){1,3}")&&!l.toLowerCase().matches(".*\\b(resume|curriculum|vitae|professional|summary|experience)\\b.*")){String[] p=l.split("\\s+");r.put("fullName",l);r.put("firstName",p[0]);r.put("lastName",p[p.length-1]);if(p.length>2)r.put("middleName",String.join(" ",java.util.Arrays.copyOfRange(p,1,p.length-1)));}break;}
   match(r,"email",t,"\\b[A-Z0-9._%+\\-]+@[A-Z0-9.\\-]+\\.[A-Z]{2,}\\b");match(r,"phone",t,"(?:\\+1[ .-]?)?(?:\\(\\d{3}\\)|\\b\\d{3})[ .-]?\\d{3}[ .-]?\\d{4}\\b");match(r,"linkedin",t,"https?://(?:www\\.)?linkedin\\.com/in/[\\w-]+");
+  String[][] keys={{"street","address","street address","mailing address"},{"city","city"},{"state","state"},{"zip","zip","zip code","postal code"},{"school","college","university","school","school name"},{"degree","degree","degree type"},{"major","major","field of study"},{"employer","current employer","most recent employer","employer"},{"jobTitle","current job title","most recent job title","job title"},{"skills","skills","technical skills"},{"certifications","certifications"},{"languages","languages","languages spoken"}};
+  for(String line:lines){int colon=line.indexOf(':');if(colon<1||colon>60)continue;String label=line.substring(0,colon).trim().toLowerCase(java.util.Locale.ROOT),value=line.substring(colon+1).trim();if(value.isEmpty()||value.length()>500)continue;for(String[] row:keys)for(int i=1;i<row.length;i++)if(!r.has(row[0])&&row[i].equals(label))r.put(row[0],value);}
+  Pattern loc=Pattern.compile("^([A-Za-z][A-Za-z .'-]+),\\s*([A-Z]{2})\\s+(\\d{5}(?:-\\d{4})?)$");
+  for(String l:lines){Matcher m=loc.matcher(l.trim());if(m.matches()){if(!r.has("city"))r.put("city",m.group(1));if(!r.has("state"))r.put("state",m.group(2));if(!r.has("zip"))r.put("zip",m.group(3));break;}}
   r.put("resumeText",t.substring(0,Math.min(t.length(),20000)));return r;
  }
 }
