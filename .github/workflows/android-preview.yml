@@ -26,6 +26,8 @@ jobs:
           npx playwright install --with-deps chromium
           npm run test:browser
           npm run test:extension
+          npm run test:auto
+          npm run test:auto-web
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -35,12 +37,25 @@ jobs:
           gradle-version: '8.7'
       - name: Build Android
         working-directory: android
+        env:
+          FUGTH_APPLY_KEYSTORE_B64: ${{ secrets.FUGTH_APPLY_KEYSTORE_B64 }}
+          FUGTH_APPLY_SIGNING_PASSWORD: ${{ secrets.FUGTH_APPLY_SIGNING_PASSWORD }}
+          FUGTH_APPLY_SIGNING_ALIAS: ${{ secrets.FUGTH_APPLY_SIGNING_ALIAS }}
+          FUGTH_APPLY_SIGNING_KEY_PASSWORD: ${{ secrets.FUGTH_APPLY_SIGNING_KEY_PASSWORD }}
         run: |
+          set -euo pipefail
+          if [ -n "$FUGTH_APPLY_KEYSTORE_B64" ]; then
+            test -n "$FUGTH_APPLY_SIGNING_PASSWORD" && test -n "$FUGTH_APPLY_SIGNING_ALIAS" && test -n "$FUGTH_APPLY_SIGNING_KEY_PASSWORD"
+            export FUGTH_APPLY_SIGNING_STORE="$RUNNER_TEMP/fugth-apply-preview.keystore"
+            umask 077
+            printf '%s' "$FUGTH_APPLY_KEYSTORE_B64" | base64 -d > "$FUGTH_APPLY_SIGNING_STORE"
+            trap 'rm -f "$FUGTH_APPLY_SIGNING_STORE"' EXIT
+          fi
           mkdir -p "$HOME/.android"
           if [ ! -f "$HOME/.android/debug.keystore" ]; then
             keytool -genkeypair -noprompt -keystore "$HOME/.android/debug.keystore" -storepass android -keypass android -alias androiddebugkey -dname "CN=FUGTH Apply Preview" -keyalg RSA -keysize 2048 -validity 10000
           fi
-          gradle --no-daemon assembleRelease
+          gradle --no-daemon testReleaseUnitTest assembleRelease
       - name: Verify APK package, signature and offline assets
         shell: bash
         run: |
@@ -50,9 +65,9 @@ jobs:
           AAPT=$(find "$SDK/build-tools" -type f -name aapt | sort -V | tail -1)
           SIGNER=$(find "$SDK/build-tools" -type f -name apksigner | sort -V | tail -1)
           "$AAPT" dump badging "$APK" > "$RUNNER_TEMP/fugth-apply-apk.txt"
-          grep -F "package: name='com.fugth.apply.preview'" "$RUNNER_TEMP/fugth-apply-apk.txt"
-          grep -F "application-label:'FUGTH Apply'" "$RUNNER_TEMP/fugth-apply-apk.txt"
-          grep -F "versionName='1.1.1-preview'" "$RUNNER_TEMP/fugth-apply-apk.txt"
+          grep -F "package: name='com.fugth.apply.autofill.preview'" "$RUNNER_TEMP/fugth-apply-apk.txt"
+          grep -F "application-label:'FUGTH Apply Auto'" "$RUNNER_TEMP/fugth-apply-apk.txt"
+          grep -F "versionName='1.2.0-preview'" "$RUNNER_TEMP/fugth-apply-apk.txt"
           if grep -F "application-debuggable" "$RUNNER_TEMP/fugth-apply-apk.txt"; then echo "Reject debuggable APK"; exit 1; fi
           "$SIGNER" verify --verbose --print-certs "$APK"
           python3 - "$APK" <<'PY'
@@ -96,5 +111,5 @@ jobs:
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "FUGTH Apply Android · ${GITHUB_SHA::7}" --target "$GITHUB_SHA" --prerelease --latest=false --notes-file - dist/*.apk dist/SHA256SUMS.txt <<'NOTES'
           Local-first job application assistant. Native HTTPS WebView, explicit field review, Android Keystore encrypted profile, offline PDF/DOCX/TXT resume extraction, per-site learned label mappings and job bookmarks. No automatic submission, passwords, CAPTCHA circumvention, or legal attestation automation.
 
-          Non-debuggable release variant with a disposable test signing certificate; separate preview package com.fugth.apply.preview. A later runner may use a different signing certificate: do not uninstall or overwrite a populated vault to install an update. Device-only preview does not include a profile export or migration; keep your source resume separately. Browser cookies may contain account credentials; clear browsing data if needed. No native physical-device verification yet.
+          Non-debuggable release variant with a disposable test signing certificate; separate preview package com.fugth.apply.autofill.preview. Without an owner-provisioned persistent signing secret, a later runner may use a different signing certificate: do not uninstall or overwrite a populated vault to install an update. Auto / Memory offers passphrase-encrypted export/restore of ordinary profile and learned answers only; protected identity data and trust are excluded. The preceding preview uses a different package, and cannot migrate its profile automatically. Keep it installed and manually transfer ordinary answers if needed. Browser cookies may contain account credentials; clear browsing data if needed. No native physical-device verification yet.
           NOTES

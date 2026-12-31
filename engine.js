@@ -4,6 +4,9 @@
 const normalize=s=>String(s??'').replace(/([a-z])([A-Z])/g,'$1 $2').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const autocomplete={'given-name':'firstName','additional-name':'middleName','family-name':'lastName','name':'fullName','honorific-suffix':'suffix','email':'email','tel':'phone','tel-national':'phone','street-address':'street','address-line1':'street','address-line2':'street2','address-level2':'city','address-level1':'state','postal-code':'zip','country-name':'country','bday':'dob'};
 const reject=/\b(password|passcode|captcha|recaptcha|hcaptcha|credit card|debit card|bank account|routing number|payment|pin|security question|signature|sign electronically|certify|certification statement|agree|consent|acknowledge|attest|criminal|conviction|arrest|felony|misdemeanor|race|ethnicity|gender|sex|veteran|disability|selective service|public records exemption|relatives|fired|terminated|citizenship|national origin|marital status|citizen|medical|health|religion|drug test|background check|sponsorship|authorized to work|tax id|taxpayer|identification number|identity number|social security last|last four|last 4|public records|exempt from public records|plaintiff|defendant|witness|pending case|case information|charges|pled guilty|guilt withheld|related to|discharged|discharge|confirm understanding|certification of truth|type your name below)\b/;
+// Only stable identity/contact or explicitly recognized benign work answers are automatic.
+const autoKeys=new Set(['firstName','middleName','lastName','preferredName','fullName','suffix','email','phone','street','street2','city','state','zip','country','county','linkedin','website','education','school','degree','major','skills','languages','certifications','weekends','overtime','evenings','nights','workType','hours','typingSpeed','adminYears','officeLevel','zoomLevel']);
+const forbiddenAuto=/\b(login|log in|signin|sign in|signup|sign up|register|authentication|credential|username|user name|user id|account|reset|verification|verify|otp|one time|secret|token|security|reference|emergency|dependent|spouse|guardian|birth|dob|ssn|social security|consent|authorize|permission|signature|attest|certify|applicant statement|eeo|equal employment|self identification|affirmative action|voluntary disclosure|background check|employment eligibility|criminal history)\b/;
 const allowedType=new Set(['text','email','tel','url','number','date','textarea','select-one','radio']);
 function visible(el){
  if(!el?.isConnected||el.disabled||el.readOnly||el.closest('[hidden],[inert],[aria-hidden="true"],[aria-disabled="true"]'))return false;
@@ -11,9 +14,10 @@ function visible(el){
  const r=el.getBoundingClientRect();return r.width>=4&&r.height>=4;
 }
 function clean(s){return String(s??'').replace(/\s+/g,' ').trim().slice(0,250)}
+function labelText(el){if(!el)return '';const copy=el.cloneNode(true);for(const control of copy.querySelectorAll?.('input,select,textarea,button,option,[aria-hidden=true]')||[])control.remove();return clean(copy.textContent);}
 function labelOf(el){
- const label=[...el.labels||[]].map(x=>clean(x.innerText||x.textContent)).filter(Boolean).join(' ');
- const labelled=clean((el.getAttribute('aria-labelledby')||'').split(/\s+/).map(id=>document.getElementById(id)?.innerText||'').join(' '));
+ const label=[...el.labels||[]].map(labelText).filter(Boolean).join(' ');
+ const labelled=clean((el.getAttribute('aria-labelledby')||'').split(/\s+/).map(id=>labelText(document.getElementById(id))).join(' '));
  const group=el.closest('fieldset')?.querySelector('legend')?.innerText||'';
  return {label:clean(el.type==='radio'&&group?group:label||labelled||el.getAttribute('aria-label')||el.placeholder||el.name||el.id),explicit:clean(el.type==='radio'&&group?group:label||labelled||el.getAttribute('aria-label')||''),option:clean(el.type==='radio'?label||el.getAttribute('aria-label')||el.value:'')};
 }
@@ -42,16 +46,83 @@ function classify(meta,schema,learn={}){
 }
 function placeholderOption(o){return !o||!o.value||/^(?:no answer|select|select one|select an option|please select|please choose|choose|choose one|choose an option)$/.test(normalize(o.textContent));}
 function meta(el,index){
- const labels=labelOf(el);const options=el.tagName==='SELECT'?[...el.options].filter(o=>!o.disabled).map(o=>({label:clean(o.textContent),value:clean(o.value)})).slice(0,250):[];
+ const labels=labelOf(el),group=el.closest('fieldset,[role=group],section,[data-section]');
+ const context=group?clean(group.getAttribute('aria-label')||group.querySelector('legend,h2,h3,h4')?.textContent||''):'';const options=el.tagName==='SELECT'?[...el.options].filter(o=>!o.disabled).map(o=>({label:clean(o.textContent),value:clean(o.value)})).slice(0,250):[];
  let formOrigin='';try{if(el.form)formOrigin=new URL(el.form.action||location.href,location.href).origin}catch{}
- return {index,type:el.tagName==='TEXTAREA'?'textarea':el.tagName==='SELECT'?el.type:el.type, ...labels,name:clean(el.name),id:clean(el.id),autocomplete:clean(el.getAttribute('autocomplete')),visible:visible(el),existing:el.type==='radio'?!!el.checked:el.tagName==='SELECT'?!placeholderOption(el.options[el.selectedIndex]):!!String(el.value??'').trim(),options,origin:location.origin,formOrigin};
+ return {index,type:el.tagName==='TEXTAREA'?'textarea':el.tagName==='SELECT'?el.type:el.type, ...labels,context,name:clean(el.name),id:clean(el.id),autocomplete:clean(el.getAttribute('autocomplete')),visible:visible(el),existing:el.type==='radio'?!!el.checked:el.tagName==='SELECT'?!placeholderOption(el.options[el.selectedIndex]):!!String(el.value??'').trim(),options,origin:location.origin,formOrigin};
 }
 const nodes=()=>[...document.querySelectorAll('input,textarea,select')].slice(0,500);
 function scan(schema,learn={},expectedOrigin=location.origin,expectedUrl=location.href){
  if(window.top!==window||location.origin!==expectedOrigin||location.href!==expectedUrl||(!location.href.startsWith('https://')&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1'))return {error:'Origin changed'};
  const els=nodes();return {url:location.href,origin:location.origin,fields:els.map(meta).filter(m=>m.visible).map(m=>({...m,...classify(m,schema,learn)}))};
 }
-function fingerprint(f){return JSON.stringify([f.index,f.type,f.label,f.explicit,f.option,f.name,f.id,f.autocomplete,f.formOrigin,f.origin])}
+function applicationPage(expectedUrl,practice=false){
+ if(window.top!==window||location.href!==expectedUrl)return false;
+ const u=new URL(location.href),local=practice&&(u.hostname==='appassets.androidplatform.net'||u.hostname==='localhost'||u.hostname==='127.0.0.1'||u.pathname.endsWith('/Fugth-File-Editor/')||u.pathname.endsWith('/Fugth-File-Editor/index.html'));
+ if(u.protocol!=='https:'&&!local)return false;
+ if(!local&&(/(?:^|[\/_-])(?:login|sign-?in|sign-?up|register|password|reset|account|auth|oauth|verify)(?:[\/_-]|$)/i.test(u.pathname)||/(?:[?&](?:action|mode|view|page|step)=)(?:login|signin|signup|register|password|reset|account|auth|verify)(?:&|$)/i.test(u.search)))return false;
+ if(!local&&[...document.querySelectorAll('input[type=password],input[autocomplete="current-password"],input[autocomplete="new-password"]')].some(visible))return false;
+ if(!local&&[...document.querySelectorAll('h1,h2,form button[type=submit],form input[type=submit]')].some(e=>visible(e)&&/^(sign in|log in|login|create account|reset password|forgot password|verify identity)$/.test(normalize(e.textContent||e.value))))return false;
+ return true;
+}
+function autoEligible(m,schema,learn={}){
+ if(!m.visible||!m.explicit||!m.formOrigin||m.formOrigin!==m.origin||!['text','email','tel','url','number','select-one','radio'].includes(m.type))return false;
+ const label=normalize(m.explicit),all=[label,normalize(m.name),normalize(m.id),normalize(m.autocomplete),normalize(m.context)].join(' ');
+ if(!label||forbiddenAuto.test(all)||reject.test(all))return false;
+ const c=classify({...m,existing:false},schema,learn);
+ const def=schema.find(f=>f.key===c.key);return !!def&&autoKeys.has(c.key)&&c.mode!=='sensitive'&&(def.aliases.includes(label)||learn[label]===c.key);
+}
+function safeMemoryValue(value,key){
+ const v=String(value??'').trim();if(!autoKeys.has(key)||!v||v.length>300||/[\r\n\u0000-\u001f]/.test(v)||/\b\d{3}-\d{2}-\d{4}\b/.test(v)||/^\d{9}$/.test(v)||/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
+ // Reject obvious long account/card numbers in every automatic field.
+ if(/^(?:[\d -]){13,25}$/.test(v)&&v.replace(/\D/g,'').length>=13)return false;
+ if(key==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return false;
+ if(key==='phone'&&!/^[+()\d .-]{7,25}$/.test(v))return false;
+ if((key==='linkedin'||key==='website')&&!/^https?:\/\//i.test(v))return false;
+ return true;
+}
+function memoryEntry(el,schema,learn){
+ const all=nodes(),index=all.indexOf(el);if(index<0)return null;const m=meta(el,index);
+ if(!autoEligible(m,schema,learn))return null;
+ const c=classify({...m,existing:false},schema,learn);
+ let value=el.type==='radio'?(el.checked?m.option:''):el.tagName==='SELECT'?(placeholderOption(el.options[el.selectedIndex])?'':el.options[el.selectedIndex].textContent.trim()):el.value;
+ value=String(value??'').trim();
+ const label=normalize(m.explicit);if(!safeMemoryValue(value,c.key))return null;
+ return {label,key:c.key,value,mode:c.mode,type:m.type,origin:m.origin};
+}
+function installWatcher(schema,learn,expectedUrl,token,practice=false){
+ if(!applicationPage(expectedUrl,practice)||!/^[a-zA-Z0-9_]{12,100}$/.test(token))return {ok:false};
+ // A random, non-enumerable, document-local handle. No native bridge or profile data in this watcher.
+ if(globalThis[token])return {ok:false};
+ const pending=new Map(),queue=new Map();
+ const record=e=>{
+  if(e.isTrusted!==true||!applicationPage(expectedUrl,practice))return;
+  const el=e.target;if(!el||!el.matches?.('input,select,textarea'))return;
+  if(el.type==='radio'||el.tagName==='SELECT'){if(e.type!=='change')return;}
+  else if(e.type!=='input')return;
+  const all=nodes(),nodeIndex=all.indexOf(el);if(nodeIndex<0)return;const m=meta(el,nodeIndex);if(!autoEligible(m,schema,learn))return;const c=classify({...m,existing:false},schema,learn),index=normalize(m.explicit)+'|'+c.key;
+  if(pending.has(index)){clearTimeout(pending.get(index));pending.delete(index);}queue.delete(index);
+  const found=memoryEntry(el,schema,learn);if(!found)return;
+  const id=setTimeout(()=>{pending.delete(index);if(applicationPage(expectedUrl,practice)){if(queue.size>=100)queue.delete(queue.keys().next().value);queue.set(index,found);}},350);
+  pending.set(index,id);
+ };
+ const dispose=()=>{document.removeEventListener('input',record,true);document.removeEventListener('change',record,true);for(const t of pending.values())clearTimeout(t);pending.clear();queue.clear();try{delete globalThis[token]}catch{}};
+ document.addEventListener('input',record,true);document.addEventListener('change',record,true);
+ const api=Object.freeze({drain:()=>{if(!applicationPage(expectedUrl,practice)){dispose();return {ok:false,entries:[]}}const entries=[...queue.values()];queue.clear();return {ok:true,entries};},dispose});
+ Object.defineProperty(globalThis,token,{value:api,configurable:true,enumerable:false});return {ok:true};
+}
+function autoScan(schema,learn,expectedUrl,practice=false){
+ if(!applicationPage(expectedUrl,practice))return {error:'Not a trusted application document'};
+ const s=scan(schema,learn,location.origin,expectedUrl);
+ if(s.fields)s.fields=s.fields.filter(m=>!m.existing&&autoEligible(m,schema,learn)).map(m=>({...m,memoryLabel:normalize(m.explicit)}));
+ return s;
+}
+function autoApply(schema,learn,expectedUrl,field,value,practice=false){
+ if(!applicationPage(expectedUrl,practice)||!safeMemoryValue(value,field.key))return {ok:false,reason:'automatic protection'};
+ const el=nodes()[field.index];if(!el||document.activeElement===el||!autoEligible(meta(el,field.index),schema,learn))return {ok:false,reason:'automatic field changed or active'};
+ return applyOne(schema,learn,expectedUrl,field,value,field.mode);
+}
+function fingerprint(f){return JSON.stringify([f.index,f.type,f.label,f.explicit,f.option,f.name,f.id,f.autocomplete,f.context,f.formOrigin,f.origin])}
 function applyOne(schema,learn,expectedUrl,field,value,approvedMode='safe'){
  if(top!==window||location.href!==expectedUrl||location.origin!==field.origin)return {ok:false,reason:'navigation changed'};
  const el=nodes()[field.index];if(!el)return {ok:false,reason:'field missing'};
@@ -81,5 +152,5 @@ function applyOne(schema,learn,expectedUrl,field,value,approvedMode='safe'){
    return {ok:!!set,reason:set?'filled':'site rejected value'};
  }catch{return {ok:false,reason:'site control unsupported'}}
 }
-return {normalize,classify,scan,applyOne};
+return {normalize,classify,scan,applyOne,applicationPage,autoEligible,safeMemoryValue,installWatcher,autoScan,autoApply};
 })()
