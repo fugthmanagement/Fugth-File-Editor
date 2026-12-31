@@ -1,26 +1,19 @@
-# FUGTH File Editor
+# FUGTH Apply 1.0
+The former FUGTH File Editor is preserved at [legacy/](legacy/) with its original PDF/image/DOCX tools, project storage key, and scoped worker. The root is now an Android-first job-application assistant. This repo was a static local file editor: no Firebase settings existed in the previous commit. The new profiles are intentionally local only, not uploaded to Firebase or any service.
 
-Private browser-based file editing. Open a PDF, image, Word document, or text-based file, then find content, clean it up, and export a copy.
+## Use it
+- Android: install the signed preview APK from [GitHub Releases](https://github.com/fugthmanagement/Fugth-File-Editor/releases). Open Profile, enter your details or select a local PDF/DOCX/TXT resume. Review extracted name, email, phone, LinkedIn and resume text before saving.
+- Open a job via Jobs or paste an HTTPS link into the address bar. Sign in manually. Press **Scan & fill**, review matched labels, choose any review-required answers, then watch fields populate one-by-one. Your existing answers are kept. Stop whenever needed. Scan again after advancing to another application page.
+- **Learn field** lets you map an unfamiliar, visible label to a profile field for that exact origin. Protected fields stay blocked. Select and verify carefully before saving the mapping.
+- Date of birth and SSN are optional, stored in the encrypted Android vault; precise visible label and a same-origin form are required. They are unchecked by default and require a second authorization for that specific page. A site can observe its own controls immediately, even before submission. Do not proceed if you do not trust it. Practice form never fills DOB/SSN. Prefer entering SSN manually.
+- No form submission, account creation, CAPTCHA solving, signature or consent automation; no guessed EEO, legal eligibility, criminal-history, financial, password or sensitive answers. Applicants must review, attach supporting documents, solve challenges, and click submit themselves. Some custom controls, cross-origin frames, shadow DOM, account-required or embedded sites, and PDFs must be handled manually. Websites can block embedded WebViews; open them in a normal browser when needed.
+- Web: root matches the app's workspace and supports an encrypted profile, TXT import, practice filling, local learned labels, bookmarks, and the old editor. Web pages cannot control other origins; actual third-party autofill runs in Android, not an iframe or proxy. Browser workspace excludes DOB/SSN. No cloud sync.
 
-## Run it
-
-This is a dependency-free static site. Open `index.html` through any static web server, or enable GitHub Pages for the repository.
-
-## Important behavior
-
-- Documents stay in the browser; there is no upload server.
-- Supports PDF, JPG, PNG, WebP, GIF, DOCX, TXT, Markdown, CSV, and JSON.
-- PDF and text documents provide searchable extracted text. Images use a direct drag-to-edit canvas.
-- Click words directly on the page or select them from the extracted text list. The exact selection is outlined on the preview.
-- Replace first erases the original text, then writes the replacement at the original position and approximate font size without a visible edit box.
-- The site is an installable web app with its own FUGTH icon and offline shell caching.
-- Highlights and cover blocks support yellow, mint, blue, rose, black, white, or any custom color.
-- An opacity slider controls highlight strength and the Fade tool. Existing edits can be clicked and restyled.
-- Added edits can be dragged directly on the page to reposition them and double-clicked to remove them.
-- Selecting a word or name checks the full PDF and reports duplicate occurrences and affected pages.
-- Replacement cleanup masks stay anchored over the original text while replacement text moves independently.
-- Click a replacement to reopen and rewrite its text, enlarge or reduce its text area and cleanup mask, or delete it.
-- Active edits use a high-contrast yellow selection border so their true size remains visible over white pages.
-- **Cover** and **Clean** are visual layers in the downloaded output. For legal-grade permanent redaction, use a dedicated workflow that removes original PDF source text.
-- Text extraction depends on a PDF having a text layer. Scanned image PDFs need OCR before their words appear in the sidebar.
-
+## Architecture / developer notes
+- 68 profile fields and about 4,000 exact normalized aliases generated from curated synonyms and common question wrappers in tools/schema.mjs. Regenerate with `node tools/schema.mjs`. Exact label and metadata matching, strict type/visibility checks, field fingerprints, navigation generation, review/sensitive modes, and no automatic submission. GOAP-style fixed sequence: observe → resolve → validate → review → apply one → revalidate. No LLM or fuzzy guessed answers.
+- engine.js is a closure evaluated on a single currently loaded top-level document. No privileged JavaScript bridge is registered on websites, no native vault exposure, no hidden field access or submission control, and only one value is passed after the live review for the selected field. SSL errors, mixed content, insecure top-level navigation and permission requests are blocked; third-party cookies disabled. Real application pages themselves can read values entered into them.
+- Android profile and learned labels stored as AES-GCM ciphertext in no-backup storage, key from Android Keystore. Device backup disabled, screenshot flag on, clear profile and browser data supported. No debug WebView inspection, profile analytics, or plaintext logging. Do not treat this preview as a secure credential manager or complete identity vault: anyone using the already-unlocked device can open the app. Keep the device locked.
+- Web vault uses PBKDF2-SHA256 (300,000 iterations) + AES-GCM, random salt and IV, passphrase required. No stored plaintext, no web DOB/SSN fields. Explicit lock clears in-memory state and the practice form. Cache only known offline shell assets. Android preview does not yet include secure export/migration of profile; do not uninstall a populated preview to update.
+- Android resume extraction runs locally for text PDF (PDFBox), DOCX (bounded ZIP/XML), and TXT. Scanned images require OCR elsewhere. Extracted information is only a suggestion; user selects fields. The original resume file is not copied to upload servers or automatically attached.
+- jobs.json holds checked employer links and an explicit known deadline; postings change, are subject to eligibility, and no application is sent.
+- `npm test`; browser tests `npm install --no-save --package-lock=false playwright && npx playwright install chromium && npm run test:browser`; APK via GitHub Actions, signed package and exact bundled asset verification, separate preview package. Debug runner signing key may change.

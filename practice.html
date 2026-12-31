@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FUGTH Apply · Practice</title><style>body{font:16px system-ui;background:#f0f4f5;color:#223143;padding:20px;margin:auto;max-width:700px}label,legend{display:block;font-weight:600;margin-top:16px}input:not([type=radio]):not([type=checkbox]),textarea,select{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #bdcbd0;border-radius:8px;padding:10px;background:white;font:inherit}fieldset{border:1px solid #bdcbd0;border-radius:8px;margin:16px 0}form{background:white;padding:20px;border-radius:14px}.hint{color:#4b6576}h1{font-size:24px}.notice{background:#e8f7ef;padding:12px;border-radius:8px}button{padding:12px;background:#223143;color:white;border:0;border-radius:8px;width:100%}</style></head><body><h1>Practice application</h1><p class="notice">Local demonstration only. Use invented data here. Nothing is sent, submitted, or uploaded. Real sensitive fields are not filled in practice.</p><form id="practice" autocomplete="off" action="#">
+<label for="first">First name</label><input id="first" name="first_name" autocomplete="given-name">
+<label for="last">Last name</label><input id="last" name="lastName" autocomplete="family-name">
+<label for="email">Email address</label><input id="email" type="email" autocomplete="email">
+<label for="phone">Mobile phone</label><input id="phone" type="tel" autocomplete="tel">
+<label for="addr">Street address</label><input id="addr" autocomplete="address-line1">
+<label for="city">City</label><input id="city" autocomplete="address-level2">
+<label for="state">State</label><select id="state"><option value="">Select</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="MA">Massachusetts</option></select>
+<label for="zip">ZIP code</label><input id="zip" autocomplete="postal-code">
+<label for="edu">Highest level of education completed</label><select id="edu"><option value="">Select</option><option>High school diploma</option><option>Some college</option><option>Associate degree</option><option>Bachelor degree</option></select>
+<fieldset><legend>Can you work weekends?</legend><label><input type="radio" name="weekend" value="Yes"> Yes</label><label><input type="radio" name="weekend" value="No"> No</label></fieldset>
+<label for="skills">Relevant skills</label><textarea id="skills"></textarea>
+<label for="custom">What name should appear on your badge?</label><input id="custom">
+<label for="resume">Upload resume manually</label><input id="resume" type="file" accept=".pdf,.docx,.txt">
+<label for="pass">Account password</label><input id="pass" type="password">
+<label for="ssn">Social Security number</label><input id="ssn" type="text" autocomplete="off">
+<label for="dob">Date of birth</label><input id="dob" type="date" autocomplete="bday">
+<label for="legal">I certify the above information is true</label><input id="legal" type="checkbox">
+<input name="first_name" hidden value="">
+<p class="hint">Locked, hidden, protected and unrecognized fields are skipped.</p><button type="button" onclick="document.getElementById('result').textContent='Practice complete. No application sent.'">Finish practice</button><p id="result" role="status"></p></form></body></html>

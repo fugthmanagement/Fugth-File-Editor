@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.fugth.apply'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.fugth.apply.preview'
+        minSdk 26
+        targetSdk 34
+        versionCode 100
+        versionName '1.0-preview'
+    }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/apply-assets'))
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'com.tom-roush:pdfbox-android:2.0.27.0' }
+tasks.register('copyApplyAssets', Copy) {
+    from(rootProject.projectDir.parentFile) { include 'engine.js', 'schema.json', 'jobs.json', 'practice.html' }
+    into layout.buildDirectory.dir('generated/apply-assets')
+}
+tasks.named('preBuild').configure { dependsOn 'copyApplyAssets' }
