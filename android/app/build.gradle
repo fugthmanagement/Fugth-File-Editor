@@ -6,8 +6,15 @@ android {
         applicationId 'com.fugth.apply.preview'
         minSdk 26
         targetSdk 34
-        versionCode 101
-        versionName '1.1-preview'
+        versionCode 102
+        versionName '1.1.1-preview'
+    }
+    buildTypes {
+        release {
+            debuggable false
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
     }
     sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/apply-assets'))
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }

@@ -17,12 +17,12 @@ import java.util.*;
 import org.json.*;
 
 public class MainActivity extends Activity {
- private static final int RESUME=101, UPLOAD=102;
+ private static final int RESUME=101, UPLOAD=102, CONFIRM_DEVICE=103;
  private static final String PRACTICE="https://appassets.androidplatform.net/practice.html";
  private final Handler handler=new Handler(Looper.getMainLooper());
  private WebView web;private EditText address;private TextView origin,status;private Button scanButton,stopButton;
  private Vault vault;private JSONObject data=new JSONObject();private JSONArray schema,jobs;private String engine;private boolean vaultOK=true, filling=false,loading=true;private int generation=0,operation=0;
- private ValueCallback<Uri[]> uploadCallback;private final int bg=Color.rgb(16,27,48),mint=Color.rgb(141,226,197),white=Color.rgb(235,242,250);
+ private Runnable afterDeviceAuth;private ValueCallback<Uri[]> uploadCallback;private final int bg=Color.rgb(16,27,48),mint=Color.rgb(141,226,197),white=Color.rgb(235,242,250);
  private int dp(float v){return Math.round(v*getResources().getDisplayMetrics().density);}
  private String asset(String name)throws Exception{try(InputStream i=getAssets().open(name)){ByteArrayOutputStream o=new ByteArrayOutputStream();byte[] b=new byte[8192];int n;while((n=i.read(b))>=0)o.write(b,0,n);return o.toString("UTF-8");}}
  private JSONObject obj(JSONObject o,String k){JSONObject p=o.optJSONObject(k);if(p==null){p=new JSONObject();try{o.put(k,p);}catch(Exception ignored){}}return p;}
@@ -90,7 +90,7 @@ public class MainActivity extends Activity {
   boolean[] selected=new boolean[checked.size()];for(int i=0;i<selected.length;i++)selected[i]=checked.get(i);
   new AlertDialog.Builder(this).setTitle("Review plan · "+site(url)).setMultiChoiceItems(labels.toArray(new String[0]),selected,(d,i,b)->selected[i]=b).setNegativeButton("Cancel",null).setPositiveButton("Fill selected",(d,w)->{
    ArrayList<JSONObject> chosen=new ArrayList<>(),sensitive=new ArrayList<>();for(int i=0;i<selected.length;i++)if(selected[i]){JSONObject f=list.get(i);if("sensitive".equals(f.optString("mode")))sensitive.add(f);else chosen.add(f);}
-   if(!sensitive.isEmpty()){StringBuilder names=new StringBuilder();for(JSONObject f:sensitive)names.append("\n• ").append(f.optString("label"));new AlertDialog.Builder(this).setTitle("Share sensitive data with this site?").setMessage(site(url)+" will receive the selected values in its live form:"+names+"\nOnly continue if you trust the employer and the exact address. Websites can read values immediately.").setNegativeButton("Skip sensitive",(a2,b)->beginFill(url,page,chosen)).setPositiveButton("Authorize this page only",(a2,b)->{chosen.addAll(sensitive);beginFill(url,page,chosen);}).show();}
+   if(!sensitive.isEmpty()){StringBuilder names=new StringBuilder();for(JSONObject f:sensitive)names.append("\n• ").append(f.optString("label"));new AlertDialog.Builder(this).setTitle("Share sensitive data with this site?").setMessage(site(url)+" will receive the selected values in its live form:"+names+"\nOnly continue if you trust the employer and the exact address. Websites can read values immediately.").setNegativeButton("Skip sensitive",(a2,b)->beginFill(url,page,chosen)).setPositiveButton("Authorize this page only",(a2,b)->{authenticateDevice(()->{chosen.addAll(sensitive);beginFill(url,page,chosen);});}).show();}
    else beginFill(url,page,chosen);
   }).show();notice("Plan: "+list.size()+" matches · "+manual+" left for manual review.");
  }
@@ -114,18 +114,25 @@ public class MainActivity extends Activity {
   LinkedHashSet<String> sections=new LinkedHashSet<>();for(int i=0;i<schema.length();i++)sections.add(schema.optJSONObject(i).optString("section"));
   ArrayList<String> menu=new ArrayList<>(sections);menu.add("Import resume (PDF / DOCX / TXT)");menu.add("Forget learned fields");menu.add("Clear profile and browsing data");
   new AlertDialog.Builder(this).setTitle("Private profile · encrypted on device").setItems(menu.toArray(new String[0]),(d,i)->{
-   if(i<sections.size())editSection(menu.get(i));else if(i==sections.size())pickResume();else if(i==sections.size()+1)new AlertDialog.Builder(this).setTitle("Forget all site mappings?").setNegativeButton("Cancel",null).setPositiveButton("Forget",(a,b)->{data.remove("mappings");persist();notice("Mappings cleared.");}).show();
+   if(i<sections.size()){String section=menu.get(i);if("Sensitive".equals(section))authenticateDevice(()->editSection(section));else editSection(section);}else if(i==sections.size())pickResume();else if(i==sections.size()+1)new AlertDialog.Builder(this).setTitle("Forget all site mappings?").setNegativeButton("Cancel",null).setPositiveButton("Forget",(a,b)->{data.remove("mappings");persist();notice("Mappings cleared.");}).show();
    else new AlertDialog.Builder(this).setTitle("Clear all local data?").setMessage("This removes saved profile, learned mappings, browser cookies and site storage.").setNegativeButton("Cancel",null).setPositiveButton("Clear",(a,b)->resetVault()).show();}).show();
  }
  private void resetVault(){try{vault.clear();data=new JSONObject();vaultOK=true;CookieManager.getInstance().removeAllCookies(null);CookieManager.getInstance().flush();WebStorage.getInstance().deleteAllData();web.clearCache(true);web.clearHistory();scanButton.setEnabled(!loading);notice("Local data cleared.");}catch(Exception e){notice("Could not clear vault.");}}
+ private void authenticateDevice(Runnable action){
+  KeyguardManager km=(KeyguardManager)getSystemService(KEYGUARD_SERVICE);
+  if(km==null||!km.isDeviceSecure()){notice("Set an Android screen lock before using sensitive information.");return;}
+  Intent prompt=km.createConfirmDeviceCredentialIntent("FUGTH Apply","Confirm your device lock to access sensitive information.");
+  if(prompt==null){notice("Could not verify device lock.");return;}
+  afterDeviceAuth=action;startActivityForResult(prompt,CONFIRM_DEVICE);
+ }
  private void editSection(String section){
   ScrollView sc=new ScrollView(this);LinearLayout body=column();body.setPadding(dp(16),dp(8),dp(16),dp(8));sc.addView(body);Map<String,EditText> edits=new LinkedHashMap<>();
-  if(section.equals("Sensitive"))body.addView(txt("Optional. Only shared with a reviewed HTTPS page after a second confirmation. Prefer typing SSN yourself when possible.",13,mint));else if(section.equals("Review"))body.addView(txt("Explicitly confirm these answers for every application; protected legal fields remain manual.",13,mint));
-  for(int i=0;i<schema.length();i++){JSONObject f=schema.optJSONObject(i);if(!section.equals(f.optString("section")))continue;String key=f.optString("key");body.addView(txt(f.optString("title"),13,white));EditText e=new EditText(this);e.setTextSize(15);e.setText(profile().optString(key,""));e.setInputType(InputType.TYPE_CLASS_TEXT|(key.equals("ssn")?InputType.TYPE_TEXT_VARIATION_PASSWORD:InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS));e.setMaxLines(key.equals("resumeText")||key.equals("duties")||key.equals("coverLetter")?7:2);body.addView(e);edits.put(key,e);}
+  if(section.equals("Sensitive"))body.addView(txt("Optional, first test this preview with invented data. Do not save a real SSN until you have verified the app on your handset and stable update/signing support is available. Prefer typing SSN yourself. Sharing requires a separate page confirmation and device lock.",13,mint));else if(section.equals("Review"))body.addView(txt("Explicitly confirm these answers for every application; protected legal fields remain manual.",13,mint));
+  for(int i=0;i<schema.length();i++){JSONObject f=schema.optJSONObject(i);if(!section.equals(f.optString("section")))continue;String key=f.optString("key");body.addView(txt(f.optString("title"),13,white));EditText e=new EditText(this);e.setTextSize(15);e.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);e.setText(profile().optString(key,""));e.setInputType(InputType.TYPE_CLASS_TEXT|(key.equals("ssn")?InputType.TYPE_TEXT_VARIATION_PASSWORD:InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS));e.setMaxLines(key.equals("resumeText")||key.equals("duties")||key.equals("coverLetter")?7:2);body.addView(e);edits.put(key,e);}
   new AlertDialog.Builder(this).setTitle(section).setView(sc).setNegativeButton("Cancel",null).setPositiveButton("Save",(d,w)->{for(Map.Entry<String,EditText> e:edits.entrySet()){String v=e.getValue().getText().toString().trim();try{if(v.isEmpty())profile().remove(e.getKey());else profile().put(e.getKey(),v.substring(0,Math.min(v.length(),20000)));}catch(Exception ignored){}}if(persist())notice("Encrypted profile saved.");}).show();
  }
  private void pickResume(){Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("*/*");i.putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"application/pdf","application/vnd.openxmlformats-officedocument.wordprocessingml.document","text/plain","text/markdown"});startActivityForResult(i,RESUME);}
- @Override protected void onActivityResult(int req,int code,Intent result){super.onActivityResult(req,code,result);if(req==UPLOAD){if(uploadCallback!=null){uploadCallback.onReceiveValue(code==RESULT_OK?WebChromeClient.FileChooserParams.parseResult(code,result):null);uploadCallback=null;}return;}
+ @Override protected void onActivityResult(int req,int code,Intent result){super.onActivityResult(req,code,result);if(req==CONFIRM_DEVICE){Runnable pending=afterDeviceAuth;afterDeviceAuth=null;if(code==RESULT_OK&&pending!=null)pending.run();else notice("Sensitive access cancelled.");return;}if(req==UPLOAD){if(uploadCallback!=null){uploadCallback.onReceiveValue(code==RESULT_OK?WebChromeClient.FileChooserParams.parseResult(code,result):null);uploadCallback=null;}return;}
   if(req==RESUME&&code==RESULT_OK&&result!=null&&result.getData()!=null){Uri u=result.getData();notice("Extracting resume on this device…");new Thread(()->{try{JSONObject p=ResumeImport.suggestions(ResumeImport.text(this,u));runOnUiThread(()->reviewResume(p));}catch(Exception e){runOnUiThread(()->notice("Could not extract resume. Try a text PDF, DOCX or TXT."));}}).start();}
  }
  private void reviewResume(JSONObject p){ScrollView sc=new ScrollView(this);LinearLayout l=column();l.setPadding(dp(16),dp(8),dp(16),dp(8));sc.addView(l);Map<String,EditText> fields=new LinkedHashMap<>();Map<String,CheckBox> checks=new LinkedHashMap<>();
