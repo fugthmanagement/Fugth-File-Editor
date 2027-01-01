@@ -11,7 +11,7 @@ import org.json.JSONObject;
 
 final class PortableBackup {
  private static final byte[] MAGIC="FUGTH-AUTO1".getBytes(StandardCharsets.US_ASCII);
- private static final int MAX=2*1024*1024;
+ private static final int MAX=16*1024*1024;
  private static SecretKeySpec key(char[] pass,byte[] salt)throws Exception{
   if(pass==null||pass.length<12)throw new IllegalArgumentException("Passphrase too short");
   PBEKeySpec spec=new PBEKeySpec(pass,salt,300000,256);

@@ -50,7 +50,7 @@ public class MainActivity extends Activity {
   address=new EditText(this);address.setTextSize(13);address.setSingleLine(true);address.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_URI);address.setHint("Paste an HTTPS job link");address.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_GO);address.setOnEditorActionListener((v,a,e)->{navigate(address.getText().toString());return true;});nav.addView(address,new LinearLayout.LayoutParams(0,dp(48),1));nav.addView(button("Go",()->navigate(address.getText().toString())));tabsButton=button("1 tab",this::tabsMenu);nav.addView(tabsButton);root.addView(nav);
   origin=txt("Local practice • no real submission",12,mint);root.addView(origin);
   webHost=new FrameLayout(this);root.addView(webHost,new LinearLayout.LayoutParams(-1,0,1));
-  LinearLayout actions=row();scanButton=button("Scan & fill",this::scan);weight(actions,scanButton);weight(actions,button("Auto / Memory",this::autoMenu));stopButton=button("Stop",()->{pauseAuto();notice("Auto stopped. Resume from Auto / Memory.");});weight(actions,stopButton);weight(actions,button("Reload",()->{secureNow();cancelFill();web.reload();}));root.addView(actions);
+  LinearLayout actions=row();scanButton=button("Scan & fill",this::quickFill);weight(actions,scanButton);weight(actions,button("Auto / Memory",this::autoMenu));stopButton=button("Stop",()->{pauseAuto();notice("Auto stopped. Resume from Auto / Memory.");});weight(actions,stopButton);weight(actions,button("Reload",()->{secureNow();cancelFill();web.reload();}));root.addView(actions);
   status=txt(vaultOK?"Profile stays on-device. Review every page before submitting.":"Vault cannot be opened. Reset it in Profile if you accept data loss.",12,white);status.setMinHeight(dp(34));root.addView(status);setContentView(root);
   createTab(PRACTICE);
  }
@@ -61,7 +61,7 @@ public class MainActivity extends Activity {
    @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){if(!r.isForMainFrame())return false;String u=r.getUrl().toString();if(!valid(u)){if(w==web)notice("Blocked non-HTTPS navigation.");return true;}if(w==web){secureNow();cancelFill();stopAutoDocument();}return false;}
    @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest r){if(r.getUrl().toString().equals(PRACTICE)){try{return new WebResourceResponse("text/html","utf-8",getAssets().open("practice.html"));}catch(Exception ignored){}}if("appassets.androidplatform.net".equals(r.getUrl().getHost()))return new WebResourceResponse("text/plain","utf-8",new ByteArrayInputStream(new byte[0]));return null;}
    @Override public void onPageStarted(WebView w,String url,android.graphics.Bitmap icon){BrowserTab t=findTab(w);if(t!=null){t.loading=true;t.failed=false;}if(w!=web)return;secureNow();generation++;stopAutoDocument();cancelFill();loading=true;address.setText(url);origin.setText(site(url));scanButton.setEnabled(false);}
-   @Override public void onPageFinished(WebView w,String url){if(!Objects.equals(url,w.getUrl()))return;BrowserTab t=findTab(w);if(t!=null)t.loading=t.failed;if(w!=web)return;loading=t!=null&&t.failed;address.setText(url);origin.setText(site(url));scanButton.setEnabled(vaultOK&&!loading);if(loading){notice("Page failed. Try Reload.");return;}notice(trusted(url)&&!autoPaused?"Trusted application route. Auto memory enabled.":"Ready. Use Auto / Memory once to trust this application route.");if(!autoPaused&&trusted(url))startAuto(url,generation);}
+   @Override public void onPageFinished(WebView w,String url){if(!Objects.equals(url,w.getUrl()))return;BrowserTab t=findTab(w);if(t!=null)t.loading=t.failed;if(w!=web)return;loading=t!=null&&t.failed;address.setText(url);origin.setText(site(url));scanButton.setEnabled(vaultOK&&!loading);if(loading){notice("Page failed. Try Reload.");return;}notice(trusted(url)&&!autoPaused?"Trusted application route. Checking automatic memory…":"Ready. Use Auto / Memory once to approve this job site.");if(!autoPaused&&trusted(url))startAuto(url,generation);}
    @Override public void onReceivedSslError(WebView w,SslErrorHandler h,SslError e){h.cancel();BrowserTab t=findTab(w);if(t!=null){t.failed=true;t.loading=true;}if(w!=web)return;secureNow();stopAutoDocument();cancelFill();loading=true;notice("Certificate error: autofill blocked.");}
    @Override public void onReceivedError(WebView w,WebResourceRequest r,WebResourceError e){if(r.isForMainFrame()){BrowserTab t=findTab(w);if(t!=null){t.failed=true;t.loading=true;}if(w!=web)return;secureNow();stopAutoDocument();cancelFill();loading=true;scanButton.setEnabled(false);notice("Page unavailable. Check the link / Internet.");}}
    @Override public void doUpdateVisitedHistory(WebView w,String url,boolean reload){if(w!=web)return;if(!screenshotUrl.isEmpty()&&!screenshotUrl.equals(url))secureNow();if(!loading&&!watcherUrl.isEmpty()&&!watcherUrl.equals(url)){stopAutoDocument();if(trusted(url)&&!autoPaused)handler.postDelayed(()->{if(live(url,generation))startAuto(url,generation);},500);}}
@@ -118,23 +118,22 @@ public class MainActivity extends Activity {
  private void cancelFill(){operation++;filling=false;}
  private boolean live(String url,int page){return web!=null&&valid(url)&&TabGuard.current(loading,page,generation,url,web.getUrl());}
  private String route(String url){if(!valid(url))return "";Uri u=Uri.parse(url);String path=u.getEncodedPath();return site(url)+(path==null||path.isEmpty()?"/":path);}
- private boolean trusted(String url){String r=route(url);return !r.isEmpty()&&obj(data,"autoTrust").optBoolean(r,false);}
+ private boolean trusted(String url){String r=route(url);return !r.isEmpty()&&(obj(data,"autoTrust").optBoolean(r,false)||obj(data,"autoTrust").optBoolean(site(url)+"/*",false));}
  private JSONObject remembered(String host){return obj(obj(data,"autoMemory"),host);}
  private JSONObject ignored(String host){return obj(obj(data,"autoIgnored"),host);}
  private boolean localPractice(String url){return PRACTICE.equals(url);}
  private void pauseAuto(){autoPaused=true;stopAutoDocument();cancelFill();}
- private void stopAutoDocument(){autoEpoch++;autoBusy=false;attemptedAuto.clear();String token=watcherToken;watcherToken="";watcherUrl="";if(web!=null&&!token.isEmpty())web.evaluateJavascript("(()=>{const x=globalThis["+JSONObject.quote(token)+"];if(x&&x.dispose)x.dispose();return true})()",null);}
+ private void stopAutoDocument(){
+  autoEpoch++;autoBusy=false;attemptedAuto.clear();String token=watcherToken,url=watcherUrl;watcherToken="";watcherUrl="";
+  if(web!=null&&!token.isEmpty()&&!url.isEmpty())web.evaluateJavascript("(()=>{const x=globalThis["+JSONObject.quote(token)+"];if(!x||!x.drain)return {ok:false};const res=x.drain(true);x.dispose();return res})()",raw->{JSONObject r=parseResult(raw);if(r!=null&&r.optBoolean("ok")&&trusted(url)&&vaultOK)rememberEntries(url,r.optJSONArray("entries"));});
+ }
  private boolean autoLive(String url,int page,int epoch){return vaultOK&&activityVisible&&!autoPaused&&autoEpoch==epoch&&trusted(url)&&live(url,page);}
  private String norm(String value){return java.text.Normalizer.normalize(value.replaceAll("([a-z])([A-Z])","$1 $2"),java.text.Normalizer.Form.NFKD).replaceAll("\\p{M}","").toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+"," ").trim();}
- private boolean memoryValue(String value,String key){
-  if(!AUTO_KEYS.contains(key)||value==null||value.trim().isEmpty()||value.length()>300||value.matches("(?s).*[\\r\\n\\x00-\\x1f].*")||value.matches(".*\\b\\d{3}-\\d{2}-\\d{4}\\b.*")||value.matches("^\\d{9}$")||value.matches("^\\d{4}-\\d{2}-\\d{2}$"))return false;
-  if(value.matches("^[\\d -]{13,25}$")&&value.replaceAll("\\D","").length()>=13)return false;
-  if(key.equals("email")&&!value.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"))return false;
-  if(key.equals("phone")&&!value.matches("^[+()\\d .-]{7,25}$"))return false;
-  return !(key.equals("linkedin")||key.equals("website"))||value.matches("(?i)^https?://.+");
- }
+ private boolean memoryValue(String value,String key){return (AUTO_KEYS.contains(key)||AnswerMemory.CUSTOM.equals(key))&&AnswerMemory.value(value,key);}
  private boolean supportedLabel(String host,String label,String key){
-  if(!AUTO_KEYS.contains(key)||label.isEmpty()||label.length()>250||!norm(label).equals(label))return false;
+  if(label.isEmpty()||!norm(label).equals(label)||AnswerMemory.protectedLabel(label))return false;
+  if(AnswerMemory.CUSTOM.equals(key))return AnswerMemory.customLabel(label);
+  if(!AUTO_KEYS.contains(key)||label.length()>250)return false;
   JSONObject def=fieldDef(key);JSONArray aliases=def.optJSONArray("aliases");
   if(aliases!=null)for(int i=0;i<aliases.length();i++)if(label.equals(aliases.optString(i)))return true;
   return key.equals(mappings(host).optString(label));
@@ -143,7 +142,8 @@ public class MainActivity extends Activity {
   if(!live(url,page)||!trusted(url)||autoPaused||!vaultOK||!activityVisible)return;
   if(url.equals(watcherUrl)&&!watcherToken.isEmpty())return;
   stopAutoDocument();int epoch=autoEpoch;String token="fugth_"+UUID.randomUUID().toString().replace("-","");watcherToken=token;watcherUrl=url;pollCount=0;
-  web.evaluateJavascript(engine+".installWatcher("+schema+","+mappings(site(url))+","+JSONObject.quote(url)+","+JSONObject.quote(token)+","+localPractice(url)+")",raw->{JSONObject r=parseResult(raw);if(!autoLive(url,page,epoch))return;if(r==null||!r.optBoolean("ok")){stopAutoDocument();notice("Auto skipped: not a safe application document.");return;}notice("Auto memory on · trusted application route.");autoScan(url,page,epoch);pollMemory(url,page,epoch,token);});
+  web.evaluateJavascript(engine+".jobPage("+JSONObject.quote(url)+","+localPractice(url)+")",gate->{if(!autoLive(url,page,epoch))return;if(!obj(data,"autoTrust").optBoolean(route(url),false)&&!"true".equals(gate)){stopAutoDocument();notice("Auto waits for an application page.");return;}
+  web.evaluateJavascript(engine+".installWatcher("+schema+","+mappings(site(url))+","+JSONObject.quote(url)+","+JSONObject.quote(token)+","+localPractice(url)+")",raw->{JSONObject r=parseResult(raw);if(!autoLive(url,page,epoch))return;if(r==null||!r.optBoolean("ok")){stopAutoDocument();notice("Auto skipped: not a safe application document.");return;}notice("Auto memory on · real edits saved automatically.");autoScan(url,page,epoch);pollMemory(url,page,epoch,token);});});
  }
  private void pollMemory(String url,int page,int epoch,String token){
   if(!autoLive(url,page,epoch)||!token.equals(watcherToken))return;
@@ -152,39 +152,38 @@ public class MainActivity extends Activity {
     if(!autoLive(url,page,epoch)||!token.equals(watcherToken))return;JSONObject r=parseResult(raw);
     if(r==null||!r.optBoolean("ok")){stopAutoDocument();notice("Auto stopped: document changed.");return;}
     JSONArray entries=r.optJSONArray("entries");int count=rememberEntries(url,entries);if(count>0)notice(count==1?"Question & answer saved.":count+" questions & answers saved.");
-    if(++pollCount%4==0&&!autoBusy&&!filling)autoScan(url,page,epoch);
+    if(++pollCount%5==0&&!autoBusy&&!filling)autoScan(url,page,epoch);
     pollMemory(url,page,epoch,token);
    });
-  },650);
+  },300);
  }
  private int rememberEntries(String url,JSONArray entries){
-  if(entries==null||!trusted(url)||autoPaused)return 0;String host=site(url);JSONObject memory=remembered(host);int changed=0;ArrayList<JSONObject> saved=new ArrayList<>();
-  for(int i=0;i<Math.min(entries.length(),100);i++){JSONObject e=entries.optJSONObject(i);if(e==null)continue;String label=e.optString("label"),key=e.optString("key"),value=e.optString("value").trim(),type=e.optString("type"),mode=e.optString("mode");
-   if(!host.equals(e.optString("origin"))||ignored(host).optBoolean(label)||!supportedLabel(host,label,key)||!memoryValue(value,key)||!Arrays.asList("safe","review").contains(mode)||!Arrays.asList("text","email","tel","url","number","select-one","radio").contains(type))continue;
+  if(entries==null||!trusted(url)||!vaultOK)return 0;String host=site(url);JSONObject memory=remembered(host);int changed=0;int total=0;JSONObject all=obj(data,"autoMemory");Iterator<String> countHosts=all.keys();while(countHosts.hasNext()){JSONObject h=all.optJSONObject(countHosts.next());if(h!=null)total+=h.length();}ArrayList<JSONObject> saved=new ArrayList<>();
+  for(int i=0;i<Math.min(entries.length(),200);i++){JSONObject e=entries.optJSONObject(i);if(e==null)continue;String label=e.optString("label"),key=e.optString("key"),value=e.optString("value").trim(),type=e.optString("type"),mode=e.optString("mode");
+   if(!host.equals(e.optString("origin"))||ignored(host).optBoolean(label)||!supportedLabel(host,label,key)||!AnswerMemory.safeEntry(label,e)||!Arrays.asList("safe","review").contains(mode)||!AnswerMemory.TYPES.contains(type))continue;
    JSONObject old=memory.optJSONObject(label);if(old!=null&&value.equals(old.optString("value"))&&key.equals(old.optString("key")))continue;
-   if(memory.length()>=300&&old==null)continue;
-   try{memory.put(label,new JSONObject().put("value",value).put("key",key).put("mode",mode).put("type",type).put("question",e.optString("question",label).substring(0,Math.min(250,e.optString("question",label).length()))).put("tags",fieldDef(key).optJSONArray("tags")).put("savedAt",System.currentTimeMillis()).put("event","question_answer_saved"));saved.add(e);changed++;}catch(Exception ignored){}
+   if(old==null&&(memory.length()>=1000||total>=5000)){notice("Memory limit reached. Review or remove old answers.");continue;}if(old==null)total++;
+   try{memory.put(label,new JSONObject().put("value",value).put("key",key).put("mode",mode).put("type",type).put("question",e.optString("question",label).substring(0,Math.min(250,e.optString("question",label).length()))).put("context",e.optString("context").substring(0,Math.min(250,e.optString("context").length()))).put("cleared",e.optBoolean("cleared")).put("tags",AnswerMemory.CUSTOM.equals(key)?new JSONArray(Arrays.asList("application","custom-question",mode)):fieldDef(key).optJSONArray("tags")).put("savedAt",System.currentTimeMillis()).put("event","question_answer_saved"));saved.add(e);changed++;}catch(Exception ignored){}
   }
   if(changed>0){if(!persist())return 0;int page=generation;for(JSONObject e:saved)if(live(url,page))web.evaluateJavascript(engine+".markSaved("+schema+","+mappings(host)+","+JSONObject.quote(url)+","+e+","+localPractice(url)+")",null);}return changed;
  }
  private String automaticValue(String host,JSONObject f){
-  String label=f.optString("memoryLabel"),key=f.optString("key");if(!AUTO_KEYS.contains(key)||ignored(host).optBoolean(label)||!supportedLabel(host,label,key))return "";
-  JSONObject entry=remembered(host).optJSONObject(label);String value=entry!=null&&key.equals(entry.optString("key"))?entry.optString("value"):"";
-  if(value.isEmpty()&&"safe".equals(f.optString("mode")))value=profile().optString(key,"");
+  String label=f.optString("memoryLabel"),key=f.optString("key");if(!supportedLabel(host,label,key))return "";
+  String value=AnswerMemory.resolve(obj(data,"autoMemory"),obj(data,"autoIgnored"),profile(),host,f);
   return memoryValue(value,key)&&choiceMatches(f,value)?value:"";
  }
  private String fieldIdentity(JSONObject f){return f.optString("memoryLabel")+"|"+f.optString("name")+"|"+f.optString("id")+"|"+f.optInt("index")+"|"+f.optString("option");}
  private void autoScan(String url,int page,int epoch){
   if(!autoLive(url,page,epoch)||autoBusy||filling)return;autoBusy=true;String host=site(url);
   web.evaluateJavascript(engine+".autoScan("+schema+","+mappings(host)+","+JSONObject.quote(url)+","+localPractice(url)+")",raw->{
-   if(!autoLive(url,page,epoch)){autoBusy=false;return;}JSONObject r=parseResult(raw);JSONArray a=r==null?null:r.optJSONArray("fields");
+   if(!autoLive(url,page,epoch))return;JSONObject r=parseResult(raw);JSONArray a=r==null?null:r.optJSONArray("fields");
    if(a==null||!url.equals(r.optString("url"))){autoBusy=false;notice("Auto skipped unsafe or changed document.");return;}
    ArrayList<JSONObject> chosen=new ArrayList<>();for(int i=0;i<a.length();i++){JSONObject f=a.optJSONObject(i);if(f==null||attemptedAuto.contains(fieldIdentity(f))||automaticValue(host,f).isEmpty())continue;attemptedAuto.add(fieldIdentity(f));chosen.add(f);}
    if(chosen.isEmpty()){autoBusy=false;return;}autoFillNext(url,page,epoch,chosen,0,0);
   });
  }
  private void autoFillNext(String url,int page,int epoch,ArrayList<JSONObject> chosen,int at,int success){
-  if(!autoLive(url,page,epoch)){autoBusy=false;return;}
+  if(!autoLive(url,page,epoch))return;
   if(at>=chosen.size()){autoBusy=false;notice("Auto filled "+success+" / "+chosen.size()+". Check remaining answers and submit yourself.");return;}
   JSONObject f=chosen.get(at);String value=automaticValue(site(url),f);
   if(value.isEmpty()){autoFillNext(url,page,epoch,chosen,at+1,success);return;}
@@ -194,15 +193,16 @@ public class MainActivity extends Activity {
  private void autoMenu(){
   if(!vaultOK){notice("Unlock or reset the vault first.");return;}
   String url=web.getUrl(),host=site(url),r=route(url);boolean yes=trusted(url);
-  String[] options={yes?(autoPaused?"Resume automatic memory":"Pause automatic memory"):"Trust this application route","Review / remove remembered answers","Review ignored fields","Revoke this application route","Clear all automatic memory and trust","Encrypted backup / restore","All remembered sites"};
+  String[] options={yes?(autoPaused?"Resume automatic memory":"Pause automatic memory"):"Trust this application route","Review / remove remembered answers","Review ignored fields","Revoke this application route","Clear all automatic memory and trust","Encrypted backup / restore","All remembered sites","Fill remembered answers now","Review profile fill (manual)","Approve job pages on this site"};
   new AlertDialog.Builder(this).setTitle((yes?"Trusted route":"Auto / Memory")+" · "+host).setItems(options,(d,i)->{
    if(i==0){if(yes){if(autoPaused){autoPaused=false;startAuto(url,generation);}else{pauseAuto();notice("Auto paused.");}}else if(!loading&&valid(url)){
     int page=generation;web.evaluateJavascript(engine+".applicationPage("+JSONObject.quote(url)+","+localPractice(url)+")",raw->{if(!live(url,page)||!"true".equals(raw)){notice("Auto unavailable on this login/account or unsafe page.");return;}
-     new AlertDialog.Builder(this).setTitle("Trust this application route?").setMessage(r+"\nFor this exact application path, automatically fill recognized ordinary profile answers and remember your actual edits. Learned answers stay encrypted on this device, scoped to "+host+". A new host or path requires permission. Websites can see filled values immediately. Use Stop anytime.").setNegativeButton("Cancel",null).setPositiveButton("Trust and start",(a,b)->{if(!live(url,page))return;try{obj(data,"autoTrust").put(r,true);}catch(Exception ignored){}if(persist()){autoPaused=false;startAuto(url,page);}}).show();});
-   }}else if(i==1)memoryMenu(host,false);else if(i==2)memoryMenu(host,true);else if(i==3){pauseAuto();obj(data,"autoTrust").remove(r);persist();notice("Trust revoked for this route.");}
-   else if(i==5)backupMenu();else if(i==6)allMemorySites();else new AlertDialog.Builder(this).setTitle("Clear all automatic answers and trust?").setMessage("Saved profile and manually learned mappings are kept. Automatic answers, ignored labels and all trusted routes are removed.").setNegativeButton("Cancel",null).setPositiveButton("Clear",(a,b)->{pauseAuto();data.remove("autoMemory");data.remove("autoIgnored");data.remove("autoTrust");persist();notice("Automatic memory cleared.");}).show();
+     new AlertDialog.Builder(this).setTitle("Enable automatic learning?").setMessage(host+"\nAutomatically remember your ordinary answers and fill blank matching questions. Reuse consistent answers from other approved job sites. Sensitive/legal questions and role-specific drafts stay manual. The site can read filled values immediately.").setNegativeButton("Cancel",null).setNeutralButton("This page only",(a,b)->grantAuto(url,page,r)).setPositiveButton("Job pages on this site",(a,b)->grantAuto(url,page,site(url)+"/*")).show();});
+   }}else if(i==1)memoryMenu(host,false);else if(i==2)memoryMenu(host,true);else if(i==3){pauseAuto();obj(data,"autoTrust").remove(r);obj(data,"autoTrust").remove(host+"/*");persist();notice("Trust revoked for this site and route.");}
+   else if(i==5)backupMenu();else if(i==6)allMemorySites();else if(i==8)scan();else if(i==9){if(loading||!valid(url))return;int page=generation;web.evaluateJavascript(engine+".applicationPage("+JSONObject.quote(url)+","+localPractice(url)+")",raw->{if(!live(url,page)||!"true".equals(raw)){notice("Open a safe job application first.");return;}new AlertDialog.Builder(this).setTitle("Approve job pages on "+host+"?").setMessage("Remember ordinary edits and reuse consistent answers on job application pages only. Sensitive and contextual answers stay manual.").setNegativeButton("Cancel",null).setPositiveButton("Approve",(a,b)->grantAuto(url,page,host+"/*")).show();});}else if(i==7){if(!trusted(url)){notice("Approve this application first.");return;}autoPaused=false;stopAutoDocument();startAuto(url,generation);}else new AlertDialog.Builder(this).setTitle("Clear all automatic answers and trust?").setMessage("Saved profile and manually learned mappings are kept. Automatic answers, ignored labels and all trusted routes are removed.").setNegativeButton("Cancel",null).setPositiveButton("Clear",(a,b)->{pauseAuto();data.remove("autoMemory");data.remove("autoIgnored");data.remove("autoTrust");persist();notice("Automatic memory cleared.");}).show();
   }).show();
  }
+ private void grantAuto(String url,int page,String scope){if(!live(url,page))return;try{obj(data,"autoTrust").put(scope,true);obj(data,"autoTrust").put(route(url),true);}catch(Exception ignored){}if(persist()){autoPaused=false;stopAutoDocument();startAuto(url,page);}}
  private void backupMenu(){secureNow();pauseAuto();new AlertDialog.Builder(this).setTitle("Portable encrypted backup").setMessage("Back up ordinary profile answers and learned values using a separate passphrase. DOB, SSN, résumé text, passwords and trust permissions are excluded. Restoring requires approving application routes again.").setNegativeButton("Cancel",null).setNeutralButton("Restore",(d,w)->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("*/*");startActivityForResult(i,BACKUP_OPEN);}).setPositiveButton("Export",(d,w)->backupPass(null)).show();}
  private JSONObject safeBackup()throws Exception{
   JSONObject p=new JSONObject();for(int i=0;i<schema.length();i++){JSONObject f=schema.optJSONObject(i);String key=f.optString("key"),value=profile().optString(key);if(ProfilePack.portable(f)&&ProfilePack.safeText(value,3000))p.put(key,value);}
@@ -214,15 +214,15 @@ public class MainActivity extends Activity {
    char[] pass=input.getText().toString().toCharArray();input.setText("");if(pass.length<12){Arrays.fill(pass,'\0');notice("Backup passphrase must be at least 12 characters.");return;}
    new Thread(()->{try{
     if(restoring==null){JSONObject safe=safeBackup();byte[] blob=PortableBackup.seal(safe,pass);runOnUiThread(()->{pendingBackup=blob;Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("application/octet-stream");i.putExtra(Intent.EXTRA_TITLE,"FUGTH-Apply-Memory.fugth");startActivityForResult(i,BACKUP_SAVE);});}
-    else{byte[] blob;try(InputStream in=getContentResolver().openInputStream(restoring)){if(in==null)throw new IOException();blob=ResumeImport.limited(in,2*1024*1024+128);}JSONObject data=PortableBackup.open(blob,pass);runOnUiThread(()->restoreBackup(data));}
+    else{byte[] blob;try(InputStream in=getContentResolver().openInputStream(restoring)){if(in==null)throw new IOException();blob=ResumeImport.limited(in,16*1024*1024+128);}JSONObject data=PortableBackup.open(blob,pass);runOnUiThread(()->restoreBackup(data));}
    }catch(Exception e){runOnUiThread(()->notice("Backup failed. Check the passphrase or file."));}finally{Arrays.fill(pass,'\0');}}).start();
   }).show();
  }
  private void restoreBackup(JSONObject backup){secureNow();
   new AlertDialog.Builder(this).setTitle("Restore ordinary profile and memory?").setMessage("Matching ordinary values will be replaced. Sensitive fields are not imported. All application trust is cleared and must be approved again.").setNegativeButton("Cancel",null).setPositiveButton("Restore",(d,w)->{
    pauseAuto();JSONObject p=backup.optJSONObject("profile");if(p!=null)for(int i=0;i<schema.length();i++){JSONObject f=schema.optJSONObject(i);String key=f.optString("key"),v=p.optString(key);if(ProfilePack.portable(f)&&ProfilePack.safeText(v,3000))try{profile().put(key,v);}catch(Exception ignored){}}
-   JSONObject mem=backup.optJSONObject("memory");if(mem!=null){Iterator<String> hosts=mem.keys();int max=0;while(hosts.hasNext()&&max++<100){String host=hosts.next();if(!valid(host)||!site(host).equals(host))continue;JSONObject entries=mem.optJSONObject(host);if(entries==null)continue;Iterator<String> it=entries.keys();int n=0;while(it.hasNext()&&n++<300){String label=it.next();JSONObject e=entries.optJSONObject(label);if(e==null)continue;String key=e.optString("key"),value=e.optString("value");if(supportedLabel(host,label,key)&&memoryValue(value,key))try{remembered(host).put(label,new JSONObject().put("key",key).put("value",value).put("mode",fieldDef(key).optString("mode")).put("type",e.optString("type")));}catch(Exception ignored){}}}}
-   JSONObject ignores=backup.optJSONObject("ignored");if(ignores!=null){Iterator<String> hosts=ignores.keys();int max=0;while(hosts.hasNext()&&max++<100){String host=hosts.next();if(!valid(host)||!site(host).equals(host))continue;JSONObject labels=ignores.optJSONObject(host);if(labels==null)continue;Iterator<String> it=labels.keys();int n=0;while(it.hasNext()&&n++<300){String label=it.next();if(label.length()<=250&&norm(label).equals(label)&&labels.optBoolean(label))try{ignored(host).put(label,true);}catch(Exception ignored){}}}}
+   JSONObject mem=backup.optJSONObject("memory");if(mem!=null){Iterator<String> hosts=mem.keys();int max=0;while(hosts.hasNext()&&max++<100){String host=hosts.next();if(!valid(host)||!site(host).equals(host))continue;JSONObject entries=mem.optJSONObject(host);if(entries==null)continue;Iterator<String> it=entries.keys();int n=0;while(it.hasNext()&&n++<1000){String label=it.next();JSONObject e=entries.optJSONObject(label);if(e==null)continue;String key=e.optString("key"),value=e.optString("value");if(supportedLabel(host,label,key)&&AnswerMemory.safeEntry(label,e))try{remembered(host).put(label,new JSONObject().put("key",key).put("value",value).put("mode",e.optString("mode")).put("type",e.optString("type")).put("cleared",e.optBoolean("cleared")).put("question",e.optString("question",label)).put("context",e.optString("context")).put("tags",e.optJSONArray("tags")));}catch(Exception ignored){}}}}
+   JSONObject ignores=backup.optJSONObject("ignored");if(ignores!=null){Iterator<String> hosts=ignores.keys();int max=0;while(hosts.hasNext()&&max++<100){String host=hosts.next();if(!valid(host)||!site(host).equals(host))continue;JSONObject labels=ignores.optJSONObject(host);if(labels==null)continue;Iterator<String> it=labels.keys();int n=0;while(it.hasNext()&&n++<1000){String label=it.next();if(label.length()<=480&&norm(label).equals(label)&&labels.optBoolean(label))try{ignored(host).put(label,true);}catch(Exception ignored){}}}}
    try{JSONArray incoming=backup.optJSONArray("answerCards");if(incoming!=null){JSONObject validated=ProfilePack.parse(new JSONObject().put("format",ProfilePack.FORMAT).put("profile",new JSONObject()).put("answerCards",incoming),schema);JSONArray safe=validated.optJSONArray("answerCards");if(safe!=null)for(int i=0;i<safe.length()&&cards().length()<100;i++)cards().put(safe.optJSONObject(i));}}catch(Exception ignored){}JSONArray marks=backup.optJSONArray("bookmarks");if(marks!=null)for(int i=0;i<Math.min(marks.length(),100)&&bookmarks().length()<100;i++){JSONObject b=marks.optJSONObject(i);if(b==null)continue;String title=b.optString("title"),url=b.optString("url");if(!title.isEmpty()&&title.length()<=120&&safeBookmark(url))try{bookmarks().put(new JSONObject().put("title",title).put("url",url));}catch(Exception ignored){}}data.remove("autoTrust");persist();notice("Ordinary memory restored. Trust application routes again.");
   }).show();
  }
@@ -232,10 +232,10 @@ public class MainActivity extends Activity {
   new AlertDialog.Builder(this).setTitle("All remembered sites").setItems(list.toArray(new String[0]),(d,i)->new AlertDialog.Builder(this).setTitle(list.get(i)).setItems(new String[]{"Remembered answers","Ignored labels"},(x,j)->memoryMenu(list.get(i),j==1)).show()).show();
  }
  private void memoryMenu(String host,boolean listIgnored){secureNow();
-  pauseAuto();JSONObject values=listIgnored?ignored(host):remembered(host);ArrayList<String> labels=new ArrayList<>(),names=new ArrayList<>();Iterator<String> it=values.keys();while(it.hasNext()){String label=it.next();labels.add(label);JSONObject entry=values.optJSONObject(label);names.add(listIgnored||entry==null?label:entry.optString("question",label)+"\n"+entry.optString("value")+" · "+entry.optString("key"));}
+  pauseAuto();JSONObject values=listIgnored?ignored(host):remembered(host);ArrayList<String> labels=new ArrayList<>(),names=new ArrayList<>();Iterator<String> it=values.keys();while(it.hasNext()){String label=it.next();labels.add(label);JSONObject entry=values.optJSONObject(label);names.add(listIgnored||entry==null?label:entry.optString("question",label)+"\n"+(entry.optBoolean("cleared")?"Cleared — do not refill":entry.optString("value"))+" · "+(AnswerMemory.CUSTOM.equals(entry.optString("key"))&&"review".equals(entry.optString("mode"))?"review only":entry.optString("key")));}
   if(labels.isEmpty()){notice(listIgnored?"No ignored fields on this site.":"No remembered answers on this site yet.");return;}
   new AlertDialog.Builder(this).setTitle((listIgnored?"Ignored fields":"Remembered answers")+" · "+host).setItems(names.toArray(new String[0]),(d,i)->{
-   String label=labels.get(i);new AlertDialog.Builder(this).setTitle(listIgnored?"Allow this field again?":"Remove and ignore this answer?").setMessage(label+(listIgnored?"\nFuture real edits can be learned when Auto is resumed.":"\nRemoves the learned value and prevents automatic fill from the profile for this label.")).setNegativeButton("Cancel",null).setPositiveButton(listIgnored?"Allow":"Remove",(a,b)->{if(listIgnored)ignored(host).remove(label);else{remembered(host).remove(label);try{ignored(host).put(label,true);}catch(Exception ignored){}}persist();notice(listIgnored?"Field allowed again. Resume Auto when ready.":"Answer removed. Auto remains paused.");}).show();
+   String label=labels.get(i);new AlertDialog.Builder(this).setTitle(listIgnored?"Allow this field again?":"Remove and ignore this answer?").setMessage(label+(listIgnored?"\nFuture real edits can be learned when Auto is resumed.":"\nRemoves the learned value and prevents automatic fill from the profile for this label.")).setNegativeButton("Cancel",null).setNeutralButton(listIgnored?"Close":"Copy reviewed answer",(a,b)->{JSONObject entry=values.optJSONObject(label);if(!listIgnored&&entry!=null){android.content.ClipboardManager clipboard=(android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);clipboard.setPrimaryClip(ClipData.newPlainText("Reviewed answer",entry.optString("value")));notice("Answer copied. Review before pasting.");}}).setPositiveButton(listIgnored?"Allow":"Remove",(a,b)->{if(listIgnored)ignored(host).remove(label);else{remembered(host).remove(label);try{ignored(host).put(label,true);}catch(Exception ignored){}}persist();notice(listIgnored?"Field allowed again. Resume Auto when ready.":"Answer removed. Auto remains paused.");}).show();
   }).show();
  }
  private JSONObject parseResult(String raw){try{return new JSONObject(raw);}catch(Exception e){try{return new JSONObject(new JSONTokener(raw).nextValue().toString());}catch(Exception ignored){return null;}}}
@@ -245,7 +245,10 @@ public class MainActivity extends Activity {
   web.evaluateJavascript(engine+".scan("+schema+","+mappings(host)+","+JSONObject.quote(host)+","+JSONObject.quote(url)+")",raw->{JSONObject r=parseResult(raw);if(!live(url,page)||r==null||!url.equals(r.optString("url"))||!host.equals(r.optString("origin"))){notice("Page changed or scan unavailable.");return;}ready.accept(r,page);});
  }
  private JSONObject fieldDef(String key){for(int i=0;i<schema.length();i++){JSONObject f=schema.optJSONObject(i);if(f.optString("key").equals(key))return f;}return new JSONObject();}
- private boolean choiceMatches(JSONObject f,String value){if(!"radio".equals(f.optString("type")))return true;String t=f.optString("option").trim().toLowerCase(Locale.ROOT);return t.equals(value.trim().toLowerCase(Locale.ROOT));}
+ private boolean choiceMatches(JSONObject f,String value){if("checkbox".equals(f.optString("type")))return "Yes".equals(value);if(!"radio".equals(f.optString("type")))return true;String t=f.optString("option").trim().toLowerCase(Locale.ROOT);return t.equals(value.trim().toLowerCase(Locale.ROOT));}
+ private void quickFill(){
+  String url=web.getUrl();if(trusted(url)&&!loading&&vaultOK){if(autoPaused){autoPaused=false;startAuto(url,generation);}else if(!watcherUrl.equals(url)||watcherToken.isEmpty())startAuto(url,generation);else autoScan(url,generation,autoEpoch);notice("Checking remembered answers. Use Auto / Memory for manual review.");}else scan();
+ }
  private void scan(){pauseAuto();cancelFill();notice("Scanning visible form fields…");scanMeta((result,page)->showPlan(result,page));}
  private void showPlan(JSONObject result,int page){secureNow();
   JSONArray a=result.optJSONArray("fields");if(a==null)return;

@@ -6,8 +6,8 @@ android {
         applicationId 'com.fugth.apply.autofill.preview'
         minSdk 26
         targetSdk 34
-        versionCode 130
-        versionName '1.3.0-preview'
+        versionCode 140
+        versionName '1.4.0-preview'
     }
     def ownerStore = System.getenv('FUGTH_APPLY_SIGNING_STORE')
     signingConfigs {

@@ -1,1 +1,13 @@
-{"name": "fugth-apply", "private": true, "type": "module", "scripts": {"test": "node --test tests/engine.test.mjs", "test:browser": "node tests/browser.cjs", "test:extension": "node tests/extension.cjs", "test:auto": "node tests/auto.cjs", "test:auto-web": "node tests/auto-web.cjs"}}
+{
+  "name": "fugth-apply",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs",
+    "test:browser": "node tests/browser.cjs",
+    "test:extension": "node tests/extension.cjs",
+    "test:auto": "node tests/auto.cjs",
+    "test:auto-web": "node tests/auto-web.cjs",
+    "test:memory": "node tests/answer-memory.cjs"
+  }
+}
