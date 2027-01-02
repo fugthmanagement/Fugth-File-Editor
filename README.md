@@ -33,3 +33,19 @@ No private key is committed or generated into public artifacts. The default runn
 
 ## 1.4 memory regression tests
 Run `npm run test:memory` with Playwright. Exercises exact unseen work question learning, actual keyboard select, radio and checkbox, multiline, dynamic controls, cross-approved-host reuse, conflict skip, manual clearing, practice segregation, no role-specific auto-fill, no protected data, and stale field checks. Android JUnit validates the independently enforced native memory resolver. Backup encryption remains v1-compatible; its bounded size increases to 16 MiB. No real application submitted.
+
+## Pocket engine plugin
+[Open Pocket planning tools](plugins/pocket/runner.html) from Jobs. The
+[manifest](plugins/pocket/manifest.json) describes four typed runtime actions:
+`listJobs`, `matchLabel`, `saveJobPlan`, `listJobPlans`.
+A same-origin runner provides `window.PocketPlugin.invoke(action,args)` as a
+Promise, or use its JSON input UI directly. Searches the existing public
+`jobs.json` and public label dictionary `schema.json`; exact label matches
+are metadata only, not actual autofill decisions. Saves a separate local
+job-planning checklist (review/ready-manual etc.) without reading the
+encrypted profile, personal answers, private bookmarks, or learned labels.
+No live form control, sign-in, external communication, or automatic
+submission. Local draft state belongs to this browser or WebView instance,
+not a cloud account, and the plugin does not transmit it. Confirm live job
+availability and submit yourself. No native features or vault migration.
+Run `npm test` to test both original application logic and the plugin.

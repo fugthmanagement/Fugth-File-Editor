@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "fuguapply",
+  "name": "FUGTH Apply",
+  "version": "1.0.0",
+  "runner": "https://fugthmanagement.github.io/Fugth-File-Editor/plugins/pocket/runner.html",
+  "actions": [
+    {
+      "id": "listJobs",
+      "effects": "read",
+      "input": {
+        "query": "optional string"
+      },
+      "description": "Search existing curated employer links. Deadlines are metadata only; verify current availability."
+    },
+    {
+      "id": "matchLabel",
+      "effects": "compute-only",
+      "input": {
+        "label": "string"
+      },
+      "description": "Match a public field label against existing schema aliases. Protected and ambiguous labels return manual. No personal value is read."
+    },
+    {
+      "id": "saveJobPlan",
+      "effects": "write",
+      "input": {
+        "jobId": "string from listJobs",
+        "status": "research|review|ready-manual|closed",
+        "checklist": "optional object of booleans eligibilityReviewed,resumeReady,questionsReviewed,applicationReviewed"
+      },
+      "description": "Save or update a local job-planning checklist, not an application. This browser only; no profile, answer, or credentials."
+    },
+    {
+      "id": "listJobPlans",
+      "effects": "read",
+      "input": {},
+      "description": "Read local job-plan metadata and checklist only."
+    }
+  ]
+}
